@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home - Eva Rajendran</title>
+<meta name="description" content="Evangelina Rajendran, a software engineer who became a GTM product manager. Based in Dublin, Ireland.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/literata-500-opsz40.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Local study build. Layout and sizes measured from the reference homepage.
+     Icons: Phosphor (MIT). Tag icons, logo mark and flower are drawn fresh here. */
+  /* Fonts are served from this site, so no visitor IP address goes to Google (GDPR). All four are SIL Open Font License. */
+  @font-face { font-family: "Literata"; src: url("/fonts/literata-500-opsz40.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Just Me Again Down Here"; src: url("/fonts/just-me-again-down-here.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  :root {
+    --ink: #111212;
+    --muted: #767777;
+    --rule: #aaabab;
+    --line: #e7e7e7;
+    --chip: #ededed;
+    --yellow: #ecb22e;
+    --green: #2eb67d;
+    --blue: #36c5f0;
+    --pink: #e01e5a;
+    --mono: "DM Mono", ui-monospace, monospace;
+    --serif: "Literata", Georgia, serif;
+    --hand: "Just Me Again Down Here", cursive;
+    --gutter: 100px;
+    --spare: 110px; /* space the removed award line used, so the rest stays put */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: #fff; color: var(--ink); font: 400 16px "Inter", system-ui, sans-serif; overflow-x: clip; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- header ---------- */
+  .header { position: fixed; inset: 0 0 auto; z-index: 30; height: 48px; background: #fff; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; padding-right: 28px; }
+  .left, .right { display: flex; align-items: center; height: 100%; }
+  .logo { width: 50px; height: 48px; margin-left: 24px; background: var(--blue); display: grid; place-items: center; }
+  .divider { width: 1px; height: 24px; background: #d9d9d9; margin: 0 16px 0 16px; }
+  .nav { display: flex; align-items: center; gap: 36px; }
+  .label { font: 500 14px/14px var(--mono); letter-spacing: -0.03em; text-transform: uppercase; }
+  .link { display: flex; align-items: center; gap: 12px; height: 48px; }
+  .link svg { width: 20px; height: 20px; }
+  .link:hover .label { text-decoration: underline; text-underline-offset: 3px; }
+  .sound { display: flex; align-items: center; gap: 12px; margin-right: 32px; }
+  .sound svg { width: 22px; height: 14px; }
+  .who { display: flex; gap: 16px; margin-right: 16px; }
+  .who span { width: 32px; height: 32px; border-radius: 50%; background: #eeeeee; display: grid; place-items: center; font: 500 14px var(--mono); letter-spacing: -0.03em; }
+  .contact { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 16px 0 14px; border: 1.5px solid var(--ink); }
+  .contact svg { width: 18px; height: 18px; }
+  .contact:active { transform: scale(0.97); }
+  .menu { display: none; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border: 1.5px solid var(--ink); }
+  .soundDot { display: none; width: 32px; height: 32px; border-radius: 50%; background: #eeeeee; place-items: center; margin-right: 12px; }
+  .soundDot svg { width: 16px; height: 10px; }
+
+  /* ---------- ruler ---------- */
+  .ruler { position: relative; height: 40px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .tick { position: absolute; top: 0; width: 1px; background: var(--rule); }
+  .tick.major { height: 12px; }
+  .tick.minor { height: 7px; }
+  .num { position: absolute; top: 18px; font: 400 10px sans-serif; color: var(--rule); transform: translateX(-50%); }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 48px; }
+  .top { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+  .clockRow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 34px; padding: 0 32px; }
+  .copy { justify-self: start; text-align: left; font: 500 15px var(--mono); letter-spacing: -0.03em; }
+  .copy:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .where { display: flex; align-items: center; gap: 18px; font: 500 14px/16.8px var(--mono); letter-spacing: -0.02em; }
+  .place { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .place svg { width: 15px; height: 15px; }
+  .time { font-variant-numeric: tabular-nums; min-width: 9ch; }
+  .chip { justify-self: end; display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 11px; background: var(--chip);
+    color: #454747; font: 400 14px/14px ui-monospace, SFMono-Regular, Menlo, monospace; transition: background-color .15s ease; }
+  .chip:hover { background: #e4e4e4; }
+  .chip svg { width: 16px; height: 16px; }
+
+  .body { width: 100%; max-width: 1600px; flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0; padding: 48px var(--gutter) calc(56px + var(--spare)); }
+  .hey { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 20px; }
+  .hey p { font: 400 35px/42px var(--hand); letter-spacing: -0.03em; }
+  .hey svg { width: 84px; height: 14px; }
+
+  .line { font-variation-settings: "opsz" 40; max-width: 100%; text-align: center; font: 400 clamp(36px, 4.3vw, 88px)/1.16 var(--serif); letter-spacing: -0.06em; text-wrap: balance; font-weight: 500; }
+  .mask { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+  .inner { display: inline-block; transform: translateY(120%); transition: transform .8s cubic-bezier(.215,.61,.355,1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .ready .inner { transform: none; }
+  .mark { text-decoration: underline 0.05em; text-underline-offset: .12em; text-decoration-skip-ink: auto; }
+  .mask.mark-wrap { padding: 0 .08em .28em; margin: 0 -.08em -.28em; }
+  .pic { display: inline-block; vertical-align: middle; height: 1em; }
+  .mask.photo { margin: 0 .06em -.68em; translate: 0 -.22em; padding: 0; }
+  .mask.photo .pic { height: 1.4em; }
+  .ph { display: block; height: 1.4em; aspect-ratio: 52 / 70; background: #e4e4e4; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .flower { display: block; height: 1em; width: .72em; }
+
+  /* tags: base sizes are drawn at 1x, then zoomed per breakpoint like the reference */
+  .skills { zoom: .8; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 62px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .skill { padding: 8px 16px; }
+  .skill h4 { font: 500 32px/1.2 "Inter", sans-serif; font-optical-sizing: auto; letter-spacing: -0.03em; }
+  .tile { position: relative; width: 64px; height: 64px; overflow: hidden; zoom: .84; }
+  .y { background: var(--yellow); } .g { background: var(--green); } .b { background: var(--blue); } .p { background: var(--pink); }
+
+  /* GTM: three bars climb in turn, then the arrow launches */
+  .gtm { outline: 4.5px dashed var(--ink); outline-offset: -4.5px; }
+  .gtm .bar { position: absolute; bottom: 14px; width: 9px; background: var(--ink); transform-origin: bottom; animation: grow 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+  .gtm .bar:nth-child(1) { left: 14px; height: 12px; }
+  .gtm .bar:nth-child(2) { left: 27px; height: 22px; animation-delay: .12s; }
+  .gtm .bar:nth-child(3) { left: 40px; height: 34px; animation-delay: .24s; }
+  .gtm .arrow { position: absolute; right: 9px; top: 9px; width: 18px; height: 18px; animation: launch 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+  @keyframes grow { 0%, 8% { transform: scaleY(.15); } 40%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
+  @keyframes launch { 0%, 30% { transform: translate(-6px, 6px); opacity: 0; } 50%, 80% { transform: none; opacity: 1; } 100% { transform: translate(6px, -6px); opacity: 0; } }
+
+  /* Prototyping: one white shape keeps reshaping, like an idea being tried */
+  .proto .shape { position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; background: #fff; animation: morph 3.6s cubic-bezier(.65,0,.35,1) infinite; }
+  .proto .ghost { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border: 2px dashed rgba(255,255,255,.55); }
+  @keyframes morph {
+    0%, 20% { border-radius: 0; transform: rotate(0); }
+    33%, 53% { border-radius: 50%; transform: rotate(90deg); }
+    66%, 86% { border-radius: 50% 0; transform: rotate(180deg) scale(.9); }
+    100% { border-radius: 0; transform: rotate(270deg); }
+  }
+
+  /* User research: a lens drifts over a crowd and lights up who it finds */
+  .research .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .research .lens { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; left: 8px; top: 8px; animation: scan 4s ease-in-out infinite; }
+  .research .lens::after { content: ""; position: absolute; width: 3px; height: 11px; background: #fff; right: -6px; bottom: -9px; transform: rotate(-45deg); border-radius: 2px; }
+  .research .lens::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--pink); }
+  @keyframes scan { 0% { transform: translate(0, 0); } 25% { transform: translate(24px, 4px); } 50% { transform: translate(20px, 26px); } 75% { transform: translate(2px, 22px); } 100% { transform: translate(0, 0); } }
+
+  .hero { position: relative; }
+  .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
+  .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .handle { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; width: 46px; height: 7px; border-radius: 4px; background: #808080; }
+
+  /* the "you" cursor: white shapes in difference mode, so it reads black on white and flips on colour */
+  .you { position: fixed; left: 0; top: 0; z-index: 9999; width: 16px; height: 16px; pointer-events: none; mix-blend-mode: difference; opacity: 0; }
+  .you.on { opacity: 1; }
+  .you i { position: absolute; inset: 0; border-radius: 50%; background: #fff; }
+  .you b { position: absolute; left: 16px; top: 16px; height: 24px; padding: 0 7.5px; background: #fff; border-radius: 0 24px 24px;
+    color: var(--ink); font: 500 16px/24px var(--mono); letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
+
+  @media (max-width: 1199.98px) {
+    .nav, .sound, .who, .contact, .divider + .nav { display: none; }
+    .menu, .soundDot { display: flex; }
+    .soundDot { display: grid; }
+    .logo { margin-left: 40px; }
+    .header { padding-right: 40px; }
+    .body { padding: 48px 40px calc(72px + var(--spare)); }
+    .skills { zoom: .67; }
+    .tile { zoom: 1; }
+  }
+  @media (max-width: 809.98px) {
+    .logo { margin-left: 16px; } .header { padding-right: 16px; }
+    .clockRow { padding: 0 16px; grid-template-columns: 1fr auto; }
+    .where { display: none; }
+    .body { padding: 40px 16px calc(56px + var(--spare) * .6); }
+    .skills { zoom: .55; }
+  }
+  @media (hover: none) { .you { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .inner { transform: none; transition: none; }
+    .tile * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="left">
+    <a class="logo" href="#" aria-label="Home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="#111212" aria-hidden="true"><circle cx="7" cy="5" r="3.2"/><circle cx="7" cy="13" r="3.2"/><circle cx="7" cy="21" r="3.2"/><circle cx="17" cy="9" r="3.2"/><circle cx="17" cy="17" r="3.2"/></svg>
+    </a>
+    <span class="divider"></span>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M211.31,196.69A16,16,0,0,1,200,224H56a16,16,0,0,1-11.32-27.31,1.59,1.59,0,0,0,.13-.13L116.43,128,44.82,59.44a1.59,1.59,0,0,0-.13-.13A16,16,0,0,1,56,32H200a16,16,0,0,1,11.32,27.31,1.59,1.59,0,0,0-.13.13L139.57,128l71.61,68.56A1.59,1.59,0,0,0,211.31,196.69Z"/></svg><span class="label">Work</span></a>
+      <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M218.29,182.17a12,12,0,0,1-16.47,4.12L140,149.19V216a12,12,0,0,1-24,0V149.19l-61.82,37.1a12,12,0,1,1-12.35-20.58L104.68,128,41.83,90.29A12,12,0,1,1,54.18,69.71L116,106.81V40a12,12,0,0,1,24,0v66.81l61.82-37.1a12,12,0,1,1,12.35,20.58L151.32,128l62.850,37.71A12,12,0,0,1,218.29,182.17Z"/></svg><span class="label">About</span></a>
+      <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg><span class="label">Reads</span></a>
+    </nav>
+  </div>
+  <div class="right">
+    <button class="sound" type="button" aria-pressed="true">
+      <svg viewBox="0 0 22 14" fill="currentColor" aria-hidden="true"><g><rect x="0" y="10" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="4" y="10" width="2" height="2"/><rect x="8" y="2" width="2" height="2"/><rect x="8" y="6" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="12" y="10" width="2" height="2"/><rect x="16" y="2" width="2" height="2"/><rect x="16" y="6" width="2" height="2"/><rect x="16" y="10" width="2" height="2"/><rect x="20" y="10" width="2" height="2"/></g></svg>
+      <span class="label">Sound <span id="snd">[On]</span></span>
+    </button>
+    <div class="who" aria-hidden="true"><span>EM</span><span>PH</span></div>
+    <a class="contact" href="#contact" data-mail><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.070,62.070,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="label">Contact</span></a>
+    <span class="soundDot" aria-hidden="true"><svg viewBox="0 0 22 14" fill="currentColor"><rect x="0" y="10" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="8" y="2" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="16" y="2" width="2" height="2"/><rect x="20" y="10" width="2" height="2"/></svg></span>
+    <button class="menu" type="button"><span class="label" style="font-size:16px">Menu</span><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><rect y="2" width="20" height="2" fill="currentColor"/><rect y="8" width="20" height="2" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="top">
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+    <div class="clockRow">
+      <button class="copy" type="button" id="copy" data-u="connect.evangelinarajendran" data-d="gmail.com" aria-label="Copy email address"><span id="mailText">email</span></button>
+      <span class="sr" role="status" id="copied"></span>
+      <div class="where">
+        <span class="place">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>
+          Dublin, Ireland
+        </span>
+        <time class="time" id="time">--:--:-- --</time>
+      </div>
+      <button class="chip" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#767777"/><rect x="5" y="4.5" width="2" height="7" fill="#ededed"/><rect x="9" y="4.5" width="2" height="7" fill="#ededed"/></svg>
+        eva.md
+      </button>
+    </div>
+  </div>
+
+  <div class="body">
+    <h1 class="sr">Evangelina Rajendran, GTM product manager</h1>
+    <div class="hey" aria-hidden="true">
+      <p>hey folks!</p>
+      <svg viewBox="0 0 84 16" fill="none" stroke="#111212" stroke-width="1.4" stroke-linecap="round"><path d="M6 4.5C28 3.2 55 3 79 4"/><path d="M9 9C30 8 54 7.8 75 8.6"/><path d="M12 13.2C32 12.4 52 12.2 70 12.8"/></svg>
+    </div>
+
+    <p class="line" aria-label="I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way.">
+      <span class="mask"><span class="inner" style="--i:0">I'm Eva</span></span>
+      <span class="mask photo"><span class="inner pic" style="--i:0"><span class="ph"></span></span></span><span class="mask"><span class="inner" style="--i:0">, a</span></span>
+      <span class="mask mark-wrap"><span class="inner mark" style="--i:0">software engineer</span></span>
+      <span class="mask"><span class="inner" style="--i:0">who became a</span></span>
+      <span class="mask mark-wrap"><span class="inner mark" style="--i:1">GTM Product Manager</span></span>
+      <span class="mask"><span class="inner" style="--i:1">somewhere</span></span>
+      <span class="mask"><span class="inner pic" style="--i:1">
+        <svg class="flower" viewBox="0 0 36 50" aria-hidden="true"><path fill="#ecb22e" d="M2 7h12l4 8 4-8h12v14l-6 4 6 4v14H22l-4-8-4 8H2V29l6-4-6-4z"/></svg>
+      </span></span>
+      <span class="mask"><span class="inner" style="--i:1">along the way.</span></span>
+    </p>
+
+    <div class="skills">
+      <div class="row">
+        <div class="skill y"><h4>Go-to-market</h4></div>
+        <div class="tile y gtm" aria-hidden="true">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          <svg class="arrow" viewBox="0 0 18 18" fill="none" stroke="#111212" stroke-width="3" stroke-linecap="square"><path d="M4 14 14 4M6 4h8v8"/></svg>
+        </div>
+        <div class="skill g"><h4>Prototyping</h4></div>
+        <div class="tile p proto" aria-hidden="true"><span class="ghost"></span><span class="shape"></span></div>
+      </div>
+      <div class="row">
+        <div class="skill b"><h4>User Research</h4></div>
+        <div class="tile b research" aria-hidden="true">
+          <span class="dot" style="left:12px;top:14px"></span><span class="dot" style="left:30px;top:10px"></span><span class="dot" style="left:46px;top:18px"></span>
+          <span class="dot" style="left:18px;top:34px"></span><span class="dot" style="left:38px;top:32px"></span><span class="dot" style="left:10px;top:48px"></span>
+          <span class="dot" style="left:30px;top:50px"></span><span class="dot" style="left:48px;top:46px"></span>
+          <span class="lens"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handle" aria-hidden="true"></div>
+</section>
+
+<div class="you" id="you" aria-hidden="true"><i></i><b>You</b></div>
+
+<footer class="foot"><a href="/privacy.html">Privacy</a></footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
