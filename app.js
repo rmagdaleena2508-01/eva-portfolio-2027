@@ -47,8 +47,8 @@
   //    Once a square leaves the screen it is wiped, so it draws again next time.
   // 2. The line below a square waits until that square has finished drawing, then follows the
   //    scroll down: the pen tip sits at 75% of the screen height and eases towards it. Scrolling up
-  //    leaves the lines as they are. A line that is fully below the screen is wiped, so it draws
-  //    again on the way down.
+  //    leaves the lines as they are. The moment the visitor scrolls down again, the lines on screen
+  //    start over and redraw from their square. A line fully below the screen is wiped too.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const marks = document.querySelectorAll('.jobMark')
   if (calm || !('IntersectionObserver' in window)) marks.forEach(el => { el.classList.add('drawn'); el._ready = true })
@@ -59,6 +59,7 @@
         if (e.intersectionRatio >= 0.6 && !m.classList.contains('drawn')) {
           m.classList.add('drawn')
           const run = (m._run = (m._run || 0) + 1)
+          m._ready = false
           // the square takes 1.25s (first pass, then the lighter second pass); its line may start after that,
           // even if the visitor has already scrolled the square away
           setTimeout(() => { if (m._run === run) { m._ready = true; ask() } }, 1250)
@@ -85,7 +86,21 @@
     }
     if (moving) ask()
   }
-  addEventListener('scroll', ask, { passive: true })
+  // every time the visitor turns from scrolling up to scrolling down, the lines on screen start over from their square
+  let lastY = scrollY, goingUp = false, turnY = 0
+  addEventListener('scroll', () => {
+    const y = scrollY
+    if (y < lastY - 1) { goingUp = true; turnY = y }
+    else if (goingUp && y > turnY + 8) { // a real move down, not a pixel of jitter
+      goingUp = false
+      for (const t of threads) {
+        const r = t.svg.getBoundingClientRect()
+        if (r.height && r.bottom > 0 && r.top < innerHeight) { t.goal = 0; t.shown = 0; t.ink.style.strokeDashoffset = 1 }
+      }
+    }
+    lastY = y
+    ask()
+  }, { passive: true })
   addEventListener('resize', ask)
   ask()
 
