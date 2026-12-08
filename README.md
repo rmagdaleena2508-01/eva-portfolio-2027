@@ -4,11 +4,18 @@
 
 ## 1. What this is
 
-A personal portfolio site for my client, Evangelina (Eva) Rajendran, a software engineer turned GTM product manager based in Dublin. It is for _[who it's for: to fill in]_.
+A personal portfolio site for my client, Evangelina (Eva) Rajendran, a software engineer turned go-to-market product manager at IBM, based in Dublin. It shows her journey and her thinking to the people she works with and the people she might work with next.
 
 ## 2. The brief
 
-Eva needed a portfolio that tells her story: a software engineer who moved into go-to-market product work. _[Audience: to fill in.]_ _[The feeling she wanted visitors to have: to fill in.]_
+Eva needed a portfolio that tells her story: a software engineer who moved into go-to-market product work. Her journey is long. She has moved through several roles and picked up new skills in each one, and she wanted all of it presented well, not crammed in. She wanted visitors to feel how her journey actually went, and to see how she thinks.
+
+Her audience:
+
+- **Colleagues at IBM**, inside and outside her own team.
+- **The startup ecosystem:** founders, operators and investors she meets.
+- **Hiring managers and recruiters** looking at her next move.
+- **Peers and friends** in product and go-to-market roles.
 
 ## 3. Where the look came from
 
@@ -20,7 +27,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 
 | What I did | Why | Where it came from |
 |---|---|---|
-| Kept the reference's homepage layout: hand-written "hey folks!", one big serif sentence with a photo inside it, coloured skill tags below. | _[Why this layout fits Eva: to fill in]_ | Borrowed from the reference |
+| Kept the reference's homepage layout: hand-written "hey folks!", one big serif sentence with a photo inside it, coloured skill tags below. | Eva loves it. Before this, she had prototyped a similar pattern with AI, and it looked like AI slop. This was the only direction that felt like it had a real human touch. | Borrowed from the reference |
 | Wrote the headline as "I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way." | It tells her whole career change in one sentence. | Sentence shape borrowed, words are Eva's |
 | Put Eva's real photo inside the headline, cropped to face and shoulders. | Cropped tight so her face still reads at the small size the headline allows. | Placement borrowed, crop is my own |
 | Set the headline in Literata 500. | The reference uses a private font I can't use. I measured line widths and picked the free font whose words came out the same width. | My own call |
@@ -30,13 +37,13 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 | Skill tags are Go-to-market, Prototyping and User Research. | These are Eva's skills. | Tag style borrowed, content is Eva's |
 | Removed the reference's award line under the tags, but kept its empty space. | The award belongs to the reference's owner. Keeping the space stops everything else from moving. | My own call |
 | Made the "YOU" cursor sit exactly on the pointer, with no lag. | My first version eased behind the mouse and felt slow. The reference tracks the pointer instantly. | Borrowed from the reference |
-| The ruler under the top bar slides with the mouse at one fifth of its speed. | _[Why: to fill in]_ | Borrowed from the reference |
-| Top menu: Home, About, Experience, Projects, then a More menu with Tech stack, Contact and Blog. | _[Why this order and grouping: to fill in]_ | Menu style borrowed, sections are my own |
-| The More arrow points right and turns down when it opens. | _[Why: to fill in]_ | My own call |
+| The ruler under the top bar slides with the mouse at one fifth of its speed. | A static ruler doesn't catch the eye. When it moves with the cursor, visitors think "oh, something is moving there, that's interesting". I want that moment of attention. | Borrowed from the reference |
+| Top menu: Home, About, Experience, Projects, then a More menu with Tech stack, Contact and Blog. | This order explains Eva's journey clearly. We agreed on it together in a meeting. | Menu style borrowed, sections are my own |
+| The More arrow points right and turns down when it opens. | I've seen it in top designers' portfolios, and people have stopped using it. I wanted to bring it back. I love the moment it turns down when you click it. | My own call, from a pattern I'd seen before |
 | Gave the menu links the reference's exact spacing (16px padding, 16px icons, uppercase mono labels). | So the menu feels the same as the rest of the page. | Borrowed from the reference |
 | Showed the menu links on screens 810px and wider, and a Menu button on phones. | On a narrower laptop window, the About link was hidden behind a Menu button that did nothing. | My own call |
 | About Me and Experience sit in the same column as the headline: its widest line sets the left and right edges. | So the next screens continue the same layout instead of starting a new one. | My own call |
-| "About Me" uses the headline's font, with "Me" about a fifth smaller. | _[Why "Me" is smaller: to fill in]_ | My own call |
+| "About Me" uses the headline's font, with "Me" about a fifth smaller. | A big "Me" reads as pride. A smaller one reads as humble, and that fits Eva. | My own call |
 | Fonts load from the site itself, not Google. | So visitors' browsers don't send their IP address to Google (GDPR). | My own call |
 | The email address is not written in the page code. JavaScript puts it together in the browser. | Spam bots read raw page code to collect emails. | My own call |
 | Photos are shrunk and have their hidden data (like GPS location) removed before upload. | To protect Eva's photos from being taken at full size, and to keep where they were taken private. | My own call |
@@ -45,16 +52,16 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 ## 5. What I built from scratch
 
 - **Skill tag icons.** The reference has icons for its own skills, and none fit Eva's. So I directed the AI to invent three animated icons in the same blocky style: rising bars with a launch arrow for Go-to-market, a shape that keeps changing for Prototyping, and a magnifier moving over a crowd of dots for User Research. I approved them before they went in.
-- **Menu icons.** The reference had no icons for Home, About, Experience, Projects, Tech stack, Contact, Blog or More. I came up with the idea for each one: a hut, a pencil, a hammer, three bricks stacked like the bottom of a wall, a flower, a ringing phone and a triangle that turns. Blog got an open book. Then I directed the AI to draw them as solid shapes that fill the icon box, the same way the reference's icons are drawn, so they sit next to the borrowed layout without looking bolted on. The phone shape comes from the Phosphor icon set.
-- **About Me and Experience sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. _[Why each was needed: to fill in]_ Their text is still to come.
+- **Menu icons and the More menu.** The reference had no icons for Home, About, Experience, Projects, Tech stack, Contact, Blog or More. I came up with the idea for each one: a hut, a pencil, a hammer, three bricks stacked like the bottom of a wall, a flower, a ringing phone and a triangle that turns. Blog got an open book. I orchestrated Claude Code (Opus 5.5) to build them. I gave it the style the icons had to follow, how the dropdown should behave, and the order inside More: Tech stack, then Contact, then Blog. It drew them as solid shapes that fill the icon box, the same way the reference's icons are drawn, so they sit next to the borrowed layout without looking bolted on. The phone shape comes from the Phosphor icon set.
+- **About Me and Experience sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. Their text is still to come.
 - **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
 - **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
 ## 6. Structure & order
 
-1. **Hero:** who Eva is, in one sentence, with her photo. _[What a visitor should feel first: to fill in]_
-2. **About Me:** _[why it comes second: to fill in]_
-3. **Experience:** _[why it comes third: to fill in]_
+1. **Hero:** who Eva is, in one sentence, with her photo. The first screen should carry the vibe of the person. If she's cheerful, it should feel cheerful. If she's a deep thinker, it should feel deep. For Eva, a visitor should feel right away: she is a go-to-market PM, she builds prototypes, and she does user research.
+2. **About Me:** who she is, what she does and why she does it. This comes before her jobs on purpose.
+3. **Experience:** once visitors know her reasons and goals, her jobs are easier to match up. They can see she took this role or joined that startup because of the ambition they just read about.
 4. **Projects, Tech stack, Blog:** planned, not built yet.
 5. **Privacy:** a link at the very bottom.
 
