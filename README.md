@@ -42,7 +42,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 | The More arrow points right and turns down when it opens. | I've seen it in top designers' portfolios, and people have stopped using it. I wanted to bring it back. I love the moment it turns down when you click it. | My own call, from a pattern I'd seen before |
 | Gave the menu links the reference's exact spacing (16px padding, 16px icons, uppercase mono labels). | So the menu feels the same as the rest of the page. | Borrowed from the reference |
 | Showed the menu links on screens 810px and wider, and a Menu button on phones. | On a narrower laptop window, the About link was hidden behind a Menu button that did nothing. | My own call |
-| About Me and Experience sit in the same column as the headline: its widest line sets the left and right edges. | So the next screens continue the same layout instead of starting a new one. | My own call |
+| About Me, Experience and Projects sit in the same column as the headline: its widest line sets the left and right edges. | So the next screens continue the same layout instead of starting a new one. | My own call |
 | "About Me" uses the headline's font, with "Me" about a fifth smaller. | A big "Me" reads as pride. A smaller one reads as humble, and that fits Eva. | My own call |
 | Fonts load from the site itself, not Google. | So visitors' browsers don't send their IP address to Google (GDPR). | My own call |
 | The email address is not written in the page code. JavaScript puts it together in the browser. | Spam bots read raw page code to collect emails. | My own call |
@@ -53,7 +53,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 
 - **Skill tag icons.** The reference has icons for its own skills, and none fit Eva's. So I directed the AI to invent three animated icons in the same blocky style: rising bars with a launch arrow for Go-to-market, a shape that keeps changing for Prototyping, and a magnifier moving over a crowd of dots for User Research. I approved them before they went in.
 - **Menu icons and the More menu.** The reference had no icons for Home, About, Experience, Projects, Tech stack, Contact, Blog or More. I came up with the idea for each one: a hut, a pencil, a hammer, three bricks stacked like the bottom of a wall, a flower, a ringing phone and a triangle that turns. Blog got an open book. I orchestrated Claude Code (Opus 5.5) to build them. I gave it the style the icons had to follow, how the dropdown should behave, and the order inside More: Tech stack, then Contact, then Blog. It drew them as solid shapes that fill the icon box, the same way the reference's icons are drawn, so they sit next to the borrowed layout without looking bolted on. The phone shape comes from the Phosphor icon set.
-- **About Me and Experience sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. Their text is still to come.
+- **About Me, Experience and Projects sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. _[Why Projects comes after Experience: to fill in]_ Their content is still to come.
 - **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
 - **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
@@ -62,8 +62,9 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 1. **Hero:** who Eva is, in one sentence, with her photo. The first screen should carry the vibe of the person. If she's cheerful, it should feel cheerful. If she's a deep thinker, it should feel deep. For Eva, a visitor should feel right away: she is a go-to-market PM, she builds prototypes, and she does user research.
 2. **About Me:** who she is, what she does and why she does it. This comes before her jobs on purpose.
 3. **Experience:** once visitors know her reasons and goals, her jobs are easier to match up. They can see she took this role or joined that startup because of the ambition they just read about.
-4. **Projects, Tech stack, Blog:** planned, not built yet.
-5. **Privacy:** a link at the very bottom.
+4. **Projects:** _[why it comes fourth: to fill in]_ The title is in; the projects are still to come.
+5. **Tech stack, Blog:** planned, not built yet.
+6. **Privacy:** a link at the very bottom.
 
 ## 7. Built with
 
