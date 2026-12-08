@@ -76,6 +76,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 - **About Me, Experience, Projects and Tech stack sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. _[Why Projects comes after Experience: to fill in]_ Experience has five entries so far: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo and IBM. Projects has two of her own-time projects: RevenueOS and Agentic Marketing Studio. Tech stack has only its title so far.
 - **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
 - **Blog page.** A separate page, styled like the Privacy page, with a link back home. The homepage doesn't scroll on into it. Only the title is in so far.
+- **Contact page.** A separate page, like Blog. Its heading is a cut-out note: each letter of "CoNtAcT" sits on its own scrap of coloured paper, in its own chunky typeface, at its own tilt, over a strip of make-believe newsprint. Click a letter and it hops and lands at a new tilt; hover and it grows a little with a bounce. The look is inspired by the clickable letters in Superkalam's footer, but their letters are pictures, so I rebuilt the look from free fonts and drew the newsprint myself. Only the heading is in so far.
 - **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
 - **Project screenshots.** I designed both product screens as still mockups with two Claude Code subagents, following the Stageshow skill: real words only where the story is, gray placeholder bars everywhere else, one accent colour each. The numbers, fixes, owners and capability names come from her current site; the job statuses and the Approve and Send back buttons are product wording added to make the screen read as real.
@@ -87,8 +88,9 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 3. **Experience:** once visitors know her reasons and goals, her jobs are easier to match up. They can see she took this role or joined that startup because of the ambition they just read about. It runs in the order of her journey: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo, then IBM.
 4. **Projects:** _[why it comes fourth: to fill in]_ Her own-time projects, separate from IBM: RevenueOS and Agentic Marketing Studio.
 5. **Tech stack:** the title is in; the content is still to come.
-6. **Blog:** its own page (blog.html), like the Privacy page, not a section at the end of the homepage. The More menu links to it. The title is in; the posts are still to come.
-7. **Privacy:** a link at the very bottom.
+6. **Contact:** its own page (contact.html), like Blog. The More menu links to it. Only the cut-out heading is in so far.
+7. **Blog:** its own page (blog.html), like the Privacy page, not a section at the end of the homepage. The More menu links to it. The title is in; the posts are still to come.
+8. **Privacy:** a link at the very bottom.
 
 ## 7. Built with
 
@@ -99,5 +101,7 @@ Plain HTML, CSS and JavaScript with no framework, hosted on Vercel. Every push t
 - Layout and interaction reference: [Kush Bothra's portfolio](https://www.kushbothra.com)
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT) for the map pin and the Contact phone
 - Fonts (SIL Open Font License): Roboto Serif, Inter, DM Mono, Just Me Again Down Here
+- Contact heading fonts (SIL Open Font License, from Google Fonts): Fraunces, Ultra, Abril Fatface, Archivo Black, DM Serif Display
+- Contact heading look inspired by: [Superkalam's footer](https://superkalam.com) (no images or code copied)
 - Company logos (Amdocs, Microsoft, Founders, Teddlo, IBM) belong to their owners and are shown only to name where Eva worked.
 - Teddlo photo: from the Furthr Foundry 2024 pre-seed accelerator, shared on Eva's LinkedIn.
