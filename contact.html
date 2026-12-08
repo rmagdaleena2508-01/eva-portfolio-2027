@@ -19,14 +19,16 @@
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-font-smoothing: antialiased; }
   body { background: #fff; color: var(--ink); font: 400 18px/1.6 "Inter", system-ui, sans-serif; }
-  main { max-width: 1080px; min-height: 100vh; overflow-x: clip; margin: 0 auto; padding: 72px 24px 96px; }
+  main { max-width: 1080px; min-height: 100vh; overflow-x: clip; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; }
+  .back { align-self: flex-start; }
+  h1 { flex: 1; display: grid; place-items: center; padding-bottom: 72px; }
   .back { font: 500 14px "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; color: inherit; text-decoration: none; }
   .back:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* "Contact" as a cut-out note: every letter is its own scrap of coloured paper, in its own font,
      at its own tilt. Click (or tap) a letter and it hops and lands at a new angle. */
-  .cutout { display: flex; justify-content: center; align-items: center; gap: 0; margin-top: clamp(64px, 14vh, 140px); --s: clamp(48px, 12.5vw, 150px); }
+  .cutout { display: flex; justify-content: center; align-items: center; gap: 0; --s: clamp(34px, 6.4vw, 84px); }
   .tile { position: relative; display: grid; place-items: center; width: calc(var(--s) * var(--w, .86)); height: calc(var(--s) * var(--h, 1.12));
     padding: 0; border: 0; cursor: pointer; background: var(--bg); color: var(--fg); font: var(--fw, 400) calc(var(--s) * var(--fs, .9)) / 1 var(--ff);
     translate: 0 var(--dy, 0); rotate: var(--r, 0deg); clip-path: var(--cut);
@@ -59,8 +61,8 @@
   .t4 { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
 
   /* a strip of make-believe newsprint behind the letters: columns of grey type lines, faded at the top */
-  .cutout { position: relative; isolation: isolate; padding: 40px 0 36px; }
-  .cutout::before { content: ""; position: absolute; z-index: -1; inset: 0 -6vw; rotate: -1.5deg;
+  .cutout { position: relative; isolation: isolate; padding: 24px 0 22px; }
+  .cutout::before { content: ""; position: absolute; z-index: -1; inset: 0 -48px; rotate: -1.5deg;
     background:
       repeating-linear-gradient(90deg, transparent 0 calc(16.66% - 14px), #fff calc(16.66% - 14px) 16.66%),
       repeating-linear-gradient(180deg, #d9d5cc 0 3px, transparent 3px 9px);
