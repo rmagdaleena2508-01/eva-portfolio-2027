@@ -106,8 +106,7 @@
 
   .line { max-width: 100%; text-align: center; font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif); letter-spacing: -0.06em; word-spacing: 0.113em; text-wrap: balance; }
   .mask { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
-  .inner { display: inline-block; transform: translateY(120%); transition: transform .8s cubic-bezier(.215,.61,.355,1); transition-delay: calc(var(--i, 0) * 80ms); }
-  .ready .inner { transform: none; }
+  .inner { display: inline-block; }
   .mark { text-decoration: underline 0.05em; text-underline-offset: .12em; text-decoration-skip-ink: auto; }
   .mask.mark-wrap { padding: 0 .08em .28em; margin: 0 -.08em -.28em; }
   .pic { display: inline-block; vertical-align: middle; height: 1em; }
@@ -115,6 +114,22 @@
   .mask.photo .pic { height: 1.4em; }
   .ph { display: block; height: 1.4em; width: auto; aspect-ratio: 52 / 70; object-fit: cover; background: #e4e4e4; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
   .flower { display: block; height: 1em; width: .72em; }
+
+  /* hero entrance: one container, each child waits its turn.
+     1) "hey folks!" fades in and slides up a little
+     2) the headline fades in and scales up
+     3) the skill badges drop in, row by row, one badge after another */
+  .body { --ease: cubic-bezier(.23, 1, .32, 1); }
+  .body > .hey { animation: heyIn .6s var(--ease) both; }
+  .body > .line { transform-origin: 50% 60%; animation: lineIn .9s var(--ease) .18s both; }
+  .skills .row > * { animation: dropIn .55s var(--ease) both; animation-delay: calc(.62s + var(--r, 0) * .24s + var(--c, 0) * .06s); }
+  .skills .row:nth-child(2) { --r: 1; }
+  .skills .row > :nth-child(2) { --c: 1; }
+  .skills .row > :nth-child(3) { --c: 2; }
+  .skills .row > :nth-child(4) { --c: 3; }
+  @keyframes heyIn { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes lineIn { from { opacity: 0; transform: scale(.94); } }
+  @keyframes dropIn { from { opacity: 0; transform: translateY(-14px); } }
 
   /* tags: base sizes are drawn at 1x, then zoomed per breakpoint like the reference */
   .skills { zoom: .8; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 62px; }
@@ -191,7 +206,7 @@
   }
   @media (hover: none) { .you { display: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .inner { transform: none; transition: none; }
+    .body > .hey, .body > .line, .skills .row > * { animation: none; }
     .tile * { animation: none !important; }
   }
 </style>

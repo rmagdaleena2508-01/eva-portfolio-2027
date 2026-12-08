@@ -34,13 +34,14 @@
   const setCol = () => {
     const boxes = [...line.querySelectorAll('.inner')].map(m => m.getBoundingClientRect())
     const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right))
-    document.documentElement.style.setProperty('--col', Math.round(right - left) + 'px')
+    // the headline scales up on load; undo that scale so the column is its resting width
+    const scale = new DOMMatrix(getComputedStyle(line).transform).a || 1
+    document.documentElement.style.setProperty('--col', Math.round((right - left) / scale) + 'px')
   }
   document.fonts.ready.then(() => { pin(); setCol() })
   addEventListener('resize', () => { pin(); setCol() })
+  line.addEventListener('animationend', () => { pin(); setCol() })
 
-  // headline rise-in
-  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.line').classList.add('ready')))
 
   // sound toggle label
   const s = document.querySelector('.sound'), snd = document.getElementById('snd')
