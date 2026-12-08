@@ -3,7 +3,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 document.querySelectorAll('.cutout .tile').forEach(tile => {
   tile.addEventListener('click', () => {
     let r
-    do { r = Math.round(Math.random() * 24 - 12) } while (Math.abs(r - parseFloat(getComputedStyle(tile).rotate || 0)) < 5)
+    do { r = Math.round(Math.random() * 12 - 6) } while (Math.abs(r - (parseFloat(getComputedStyle(tile).rotate) || 0)) < 3) // small turns: each tile already has its own tilt
     tile.style.setProperty('--r', r + 'deg')
     if (calm) return
     tile.classList.add('hop')

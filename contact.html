@@ -5,16 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact - Eva Rajendran</title>
 <meta name="description" content="Get in touch with Evangelina Rajendran.">
-<link rel="preload" href="/fonts/ultra-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
   @font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
-  @font-face { font-family: "Ultra"; src: url("/fonts/ultra-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Archivo Black"; src: url("/fonts/archivo-black-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "DM Serif Display"; src: url("/fonts/dm-serif-display-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   :root { --ink: #111212; --paper: #fbf6ea; }
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-font-smoothing: antialiased; }
@@ -44,48 +37,25 @@
   .back:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* "Contact" as a cut-out note: every letter is its own scrap of coloured paper, in its own font,
-     at its own tilt. Click (or tap) a letter and it hops and lands at a new angle. */
-  .cutout { display: flex; justify-content: center; align-items: center; gap: 0; --s: clamp(34px, 6.4vw, 84px); }
-  .tile { position: relative; display: grid; place-items: center; width: calc(var(--s) * var(--w, .86)); height: calc(var(--s) * var(--h, 1.12));
-    padding: 0; border: 0; cursor: pointer; background: var(--bg); color: var(--fg); font: var(--fw, 400) calc(var(--s) * var(--fs, .9)) / 1 var(--ff);
-    translate: 0 var(--dy, 0); rotate: var(--r, 0deg); clip-path: var(--cut);
-    filter: drop-shadow(0 1px 0 rgb(0 0 0 / .12)) drop-shadow(0 8px 10px rgb(0 0 0 / .12));
+  /* "Contact" as a cut-out note: seven paper letter tiles (each PNG already carries its own tilt), placed exactly
+     where layout.json puts them on a 2172 x 724 canvas, on warm cream paper. The whole group scales as one on phones.
+     Click (or tap) a letter and it hops and lands at a slightly different angle. */
+  .paper { position: relative; display: block; width: min(92vw, 720px); padding: 3.2% 4% 3.6%; background: #f3e1bd;
+    box-shadow: 0 1px 2px rgb(60 40 10 / .08), 0 14px 30px -12px rgb(60 40 10 / .25); }
+  .paper::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+    background:
+      radial-gradient(120% 90% at 20% 15%, rgb(255 250 235 / .55), transparent 60%),
+      radial-gradient(90% 80% at 85% 90%, rgb(190 150 90 / .18), transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .cutout { position: relative; display: block; aspect-ratio: 2172 / 724; }
+  .tile { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); padding: 0; border: 0; background: none; cursor: pointer;
+    rotate: var(--r, 0deg); filter: drop-shadow(0 2px 2px rgb(60 40 10 / .18));
     transition: rotate .55s cubic-bezier(.34, 1.56, .64, 1), translate .55s cubic-bezier(.34, 1.56, .64, 1), scale .35s cubic-bezier(.3, 1.6, .5, 1);
     -webkit-tap-highlight-color: transparent; }
-  /* a faint paper grain on every scrap */
-  .tile::before { content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: multiply; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .tile span { position: relative; translate: 0 var(--ty, 0); }
+  .tile img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
   @media (hover: hover) { .tile:hover { scale: 1.04; z-index: 1; } }
   .tile:active { scale: .96; }
-  .tile.hop { translate: 0 calc(var(--dy, 0px) - 22px); }
-  .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-  .t1 { --bg: #e01e5a; --fg: var(--paper); --ff: "Fraunces", serif; --fw: 900; --fs: 1.05; --w: .92; --h: 1.14; --r: -7deg; --dy: 8px;
-        --cut: polygon(3% 2%, 97% 0, 100% 96%, 52% 100%, 0 97%); }
-  .t2 { --bg: #ecb22e; --fg: var(--ink); --ff: "Abril Fatface", serif; --fs: 1.12; --w: .82; --h: .94; --r: 5deg; --dy: 18px; --ty: -6%; margin-left: -4px;
-        --cut: polygon(0 4%, 100% 0, 96% 100%, 4% 96%); }
-  .t3 { --bg: #2eb67d; --fg: var(--paper); --ff: "Ultra", serif; --fs: .84; --w: 1.02; --h: 1.22; --r: -3deg; --dy: -8px; margin-left: -2px;
-        --cut: polygon(2% 0, 98% 3%, 100% 100%, 0 98%); }
-  .t4 { --bg: var(--paper); --fg: var(--ink); --ff: "Fraunces", serif; --fw: 900; --fs: 1.02; --w: .74; --h: 1.04; --r: 8deg; --dy: 8px; margin-left: -4px;
-        --cut: polygon(5% 0, 100% 4%, 95% 100%, 0 95%); }
-  .t5 { --bg: #36c5f0; --fg: var(--paper); --ff: "Archivo Black", sans-serif; --fs: .92; --w: .96; --h: 1.18; --r: -5deg; --dy: -14px; margin-left: -3px;
-        --cut: polygon(0 0, 100% 3%, 97% 97%, 3% 100%); }
-  .t6 { --bg: #1f1d1b; --fg: var(--paper); --ff: "DM Serif Display", serif; --fs: 1.14; --w: .8; --h: .98; --r: 4deg; --dy: 14px; --ty: -4%; margin-left: -6px;
-        --cut: polygon(4% 3%, 100% 0, 96% 100%, 0 97%); }
-  .t7 { --bg: #f2711c; --fg: var(--ink); --ff: "Ultra", serif; --fs: .9; --w: .94; --h: 1.16; --r: -4deg; --dy: -4px; margin-left: -5px;
-        --cut: polygon(0 3%, 96% 0, 100% 100%, 3% 97%); }
-  .t4 { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
-
-  /* a strip of make-believe newsprint behind the letters: columns of grey type lines, faded at the top */
-  .cutout { position: relative; isolation: isolate; padding: 24px 0 22px; }
-  .cutout::before { content: ""; position: absolute; z-index: -1; inset: 0 -48px; rotate: -1.5deg;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 calc(16.66% - 14px), #fff calc(16.66% - 14px) 16.66%),
-      repeating-linear-gradient(180deg, #d9d5cc 0 3px, transparent 3px 9px);
-    -webkit-mask: linear-gradient(transparent, #000 35%, #000 80%, transparent); mask: linear-gradient(transparent, #000 35%, #000 80%, transparent);
-    opacity: .7; }
+  .tile.hop { translate: 0 -8%; }
   @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
 </style>
 </head>
@@ -94,15 +64,15 @@
   <a class="back" href="/">← Home</a>
   <div class="stage">
   <h1><span class="sr">Contact</span>
-    <span class="cutout" aria-hidden="true">
-      <button class="tile t1" tabindex="-1"><span>C</span></button>
-      <button class="tile t2" tabindex="-1"><span>o</span></button>
-      <button class="tile t3" tabindex="-1"><span>N</span></button>
-      <button class="tile t4" tabindex="-1"><span>t</span></button>
-      <button class="tile t5" tabindex="-1"><span>A</span></button>
-      <button class="tile t6" tabindex="-1"><span>c</span></button>
-      <button class="tile t7" tabindex="-1"><span>T</span></button>
-    </span>
+    <span class="paper"><span class="cutout" aria-hidden="true">
+      <button class="tile" tabindex="-1" style="--x: 0.552%; --y: 16.713%; --w: 15.884%; --h: 66.989%"><img src="/images/contact/01-C.webp" width="345" height="485" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 16.759%; --y: 23.204%; --w: 13.168%; --h: 57.044%"><img src="/images/contact/02-o.webp" width="286" height="413" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 29.834%; --y: 22.652%; --w: 15.285%; --h: 56.630%"><img src="/images/contact/03-n.webp" width="332" height="410" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 45.304%; --y: 17.680%; --w: 12.707%; --h: 64.917%"><img src="/images/contact/04-t.webp" width="276" height="470" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 57.643%; --y: 22.099%; --w: 15.009%; --h: 59.530%"><img src="/images/contact/05-a.webp" width="326" height="431" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 72.698%; --y: 23.619%; --w: 13.996%; --h: 58.840%"><img src="/images/contact/06-c.webp" width="304" height="426" alt=""></button>
+      <button class="tile" tabindex="-1" style="--x: 86.418%; --y: 17.818%; --w: 13.490%; --h: 63.950%"><img src="/images/contact/07-t.webp" width="293" height="463" alt=""></button>
+    </span></span>
   </h1>
   <ul class="reach">
     <li><a href="https://www.linkedin.com/in/evangelinarajendran/" rel="noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)">
