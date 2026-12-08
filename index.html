@@ -191,6 +191,25 @@
   .secTitle { font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif);
     letter-spacing: -0.06em; word-spacing: 0.113em; text-align: left; text-wrap: balance; }
   .secTitle .small { font-size: 0.82em; }
+  /* About Me: one row per chapter. Logo on the left inside a hand-drawn, tilted square; story on the right. */
+  .job { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
+  .jobMark { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
+  .jobMark img { width: 60px; height: auto; display: block; }
+  .jobMark .sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: -6deg; pointer-events: none; }
+  .jobText h3 { font: 500 28px/1.2 "Inter", sans-serif; letter-spacing: -0.03em; }
+  .roles { margin-top: 10px; display: grid; gap: 4px; font: 500 14px/1.4 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
+  .roles i, .roles b { font-style: normal; font-weight: inherit; white-space: nowrap; }
+  .jobText p.story { margin-top: 18px; max-width: 62ch; font: 400 19px/1.6 "Inter", sans-serif; letter-spacing: -0.01em; text-wrap: pretty; }
+  @media (max-width: 809.98px) {
+    .job { grid-template-columns: 76px minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+    .jobMark { width: 76px; height: 76px; }
+    .jobMark img { width: 42px; }
+    .jobText h3 { font-size: 24px; }
+    .roles { font-size: 12px; gap: 8px; }
+    .roles i { display: block; }
+    .roles b { display: none; }
+    .jobText p.story { font-size: 17px; }
+  }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
   .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -339,6 +358,26 @@
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="col">
     <h2 class="secTitle" id="about-title">About <span class="small">Me</span></h2>
+
+    <article class="job">
+      <div class="jobMark">
+        <img src="/images/logos/amdocs.webp" alt="Amdocs logo" width="60" height="59" decoding="async" draggable="false">
+        <svg class="sketch" viewBox="0 0 112 112" fill="none" stroke="#111212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 25.5C38 22.5 62 21.8 90.5 23.2C92.4 44 92.8 66 91.2 89.6C68 91.4 44 91.8 21.6 90.2C20.4 68 20.2 46 22.8 19.5"/>
+          <path d="M17.5 21.8C40 19.6 66 19.2 94.5 20.6M88.6 18.2C90 40 90.4 64 88.2 93.2" stroke-width="1.2" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="jobText">
+        <h3>Amdocs, Dublin</h3>
+        <div class="roles">
+          <span>Graduate Software Developer<i><b> · </b>Nov 2020 – Jan 2022</i></span>
+          <span>Software Developer<i><b> · </b>Jan 2022 – Aug 2023</i></span>
+        </div>
+        <p class="story">I joined Amdocs in Dublin as a graduate developer. Amdocs makes the software that phone companies use to run their networks.</p>
+        <p class="story">My team built software for 5G, the newest kind of phone network, and moved it to the cloud. I tested it before big launches, so problems got caught early. When a client had an urgent problem, I helped fix it fast.</p>
+        <p class="story">In 2022 I was promoted to Software Developer. I worked on how our products connect to each other, and I joined the talks about what to build next. That is when I started caring about why we build things, not just how.</p>
+      </div>
+    </article>
   </div>
 </section>
 
