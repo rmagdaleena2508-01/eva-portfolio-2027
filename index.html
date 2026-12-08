@@ -191,17 +191,6 @@
   .secTitle { font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif);
     letter-spacing: -0.06em; word-spacing: 0.113em; text-align: left; text-wrap: balance; }
   .secTitle .small { font-size: 0.82em; }
-  /* Progressive blur along the bottom of the screen. Tall enough to cover about 1.5 lines of story text plus a hint of
-     the line above. Five stacked layers, each blurrier than the last and each shown only in its own band, so the blur
-     builds up smoothly towards the bottom edge instead of starting at a hard line. */
-  .fadeBlur { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: 68px; pointer-events: none; }
-  .fadeBlur i { position: absolute; inset: 0; }
-  .fadeBlur i:nth-child(1) { backdrop-filter: blur(.5px); -webkit-backdrop-filter: blur(.5px); mask: linear-gradient(transparent 0%, #000 15%, #000 25%, transparent 35%); }
-  .fadeBlur i:nth-child(2) { backdrop-filter: blur(1.2px); -webkit-backdrop-filter: blur(1.2px); mask: linear-gradient(transparent 15%, #000 28%, #000 38%, transparent 50%); }
-  .fadeBlur i:nth-child(3) { backdrop-filter: blur(2.4px); -webkit-backdrop-filter: blur(2.4px); mask: linear-gradient(transparent 28%, #000 40%, #000 52%, transparent 64%); }
-  .fadeBlur i:nth-child(4) { backdrop-filter: blur(4.2px); -webkit-backdrop-filter: blur(4.2px); mask: linear-gradient(transparent 40%, #000 54%, #000 68%, transparent 80%); }
-  .fadeBlur i:nth-child(5) { backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); mask: linear-gradient(transparent 54%, #000 70%); }
-  @media (max-width: 809.98px) { .fadeBlur { height: 60px; } }
   /* Experience: one row per job. Logo on the left inside a hand-drawn, tilted square; story on the right. */
   .job { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
   .jobMark { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
@@ -533,7 +522,6 @@
 
 <footer class="foot"><a href="/privacy.html">Privacy</a></footer>
 
-<div class="fadeBlur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <script src="/app.js" defer></script>
 <noscript><style>html:not(.go) * { animation-play-state: running !important; }</style></noscript>
 </body>
