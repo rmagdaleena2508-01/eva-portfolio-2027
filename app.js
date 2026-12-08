@@ -26,21 +26,22 @@
   const line = document.querySelector('.line'), body = document.querySelector('.body')
   const pin = () => {
     const lh = parseFloat(getComputedStyle(line).lineHeight)
-    const tops = new Set([...line.querySelectorAll('.inner:not(.pic)')].map(e => Math.round(e.getBoundingClientRect().top / 8)))
+    // measure the masks, not the words inside them: the words move during the opening animation
+    const tops = new Set([...line.querySelectorAll('.mask:not(:has(.pic))')].map(e => Math.round(e.getBoundingClientRect().top / 8)))
     const extra = Math.max(0, tops.size - 2)
     body.style.setProperty('--spare', Math.max(0, 110 - extra * lh) + 'px')
   }
   // the headline's outer box: left edge of its widest line to right edge. Later sections use the same column.
   const setCol = () => {
-    const boxes = [...line.querySelectorAll('.inner')].map(m => m.getBoundingClientRect())
+    const boxes = [...line.querySelectorAll('.mask:not(.photo)')].map(m => m.getBoundingClientRect())
     const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right))
-    // the headline scales up on load; undo that scale so the column is its resting width
-    const scale = new DOMMatrix(getComputedStyle(line).transform).a || 1
-    document.documentElement.style.setProperty('--col', Math.round((right - left) / scale) + 'px')
+    document.documentElement.style.setProperty('--col', Math.round(right - left) + 'px')
   }
-  document.fonts.ready.then(() => { pin(); setCol() })
+  // start the opening sequence once the fonts are in (like the reference), or after 3.5s at most
+  const go = () => document.documentElement.classList.add('go')
+  document.fonts.ready.then(() => { pin(); setCol(); go() })
+  setTimeout(go, 3500)
   addEventListener('resize', () => { pin(); setCol() })
-  line.addEventListener('animationend', () => { pin(); setCol() })
 
 
   // sound toggle label
