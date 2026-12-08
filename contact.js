@@ -50,4 +50,6 @@ if (star && !calm) {
     }
   }
   addEventListener('pointermove', ev => { px = ev.clientX; py = ev.clientY; if (!queued) { queued = true; requestAnimationFrame(look) } }, { passive: true })
+  // phones: the eyes turn to wherever you tap or touch
+  addEventListener('pointerdown', ev => { px = ev.clientX; py = ev.clientY; if (!queued) { queued = true; requestAnimationFrame(look) } }, { passive: true })
 }

@@ -109,6 +109,17 @@
       }
       lastX = e.clientX; lastY = e.clientY; lastT = now
     }, { passive: true })
+    // Phones have no cursor to brush past it, so a tap flicks it, and scrolling past it gives it a gentle turn.
+    const kick = v => { speed = Math.max(-40, Math.min(40, speed + v)); if (!running) { running = true; requestAnimationFrame(step) } }
+    spinner.closest('h2').addEventListener('click', () => kick(22))
+    if (matchMedia('(hover: none)').matches) {
+      let lastScroll = scrollY
+      addEventListener('scroll', () => {
+        const dy = scrollY - lastScroll; lastScroll = scrollY
+        const r = spinner.getBoundingClientRect()
+        if (r.bottom > 0 && r.top < innerHeight && Math.abs(dy) > 1) kick(Math.max(-6, Math.min(6, dy * 0.12)))
+      }, { passive: true })
+    }
   }
 
   // Scroll motion, all once-only and skipped with reduced motion:
