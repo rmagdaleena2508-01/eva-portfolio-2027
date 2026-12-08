@@ -73,7 +73,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 - **Company logos.** I cut the Amdocs, Founders, Teddlo and IBM logos out of LinkedIn screenshots with a small Python script, rounding corners or making white pixels see-through so no white edge is left. I redrew the Microsoft logo as a vector in its official colours.
 - **Hand-drawn squares and lines.** The square around each logo and the wobbly line between jobs are drawn by hand in SVG and animate on scroll, like a pen drawing them.
 - **Teddlo photo peek.** Hovering over "Teddlo" (or tapping it on a phone) shows the Furthr Foundry 2024 photo with a handwritten label. It stays on screen on any size, and never makes the page wider on phones.
-- **About Me, Experience and Projects sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. _[Why Projects comes after Experience: to fill in]_ Experience has five entries so far: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo and IBM. Projects has two of her own-time projects: RevenueOS and Agentic Marketing Studio.
+- **About Me, Experience, Projects and Tech stack sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. _[Why Projects comes after Experience: to fill in]_ Experience has five entries so far: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo and IBM. Projects has two of her own-time projects: RevenueOS and Agentic Marketing Studio. Tech stack has only its title so far.
 - **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
 - **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
@@ -85,8 +85,9 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 2. **About Me:** who she is, what she does and why she does it. This comes before her jobs on purpose. It follows her from Chennai to Cork to Dublin, and ends with where she is now, at IBM, and what she is reading.
 3. **Experience:** once visitors know her reasons and goals, her jobs are easier to match up. They can see she took this role or joined that startup because of the ambition they just read about. It runs in the order of her journey: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo, then IBM.
 4. **Projects:** _[why it comes fourth: to fill in]_ Her own-time projects, separate from IBM: RevenueOS and Agentic Marketing Studio.
-5. **Tech stack, Blog:** planned, not built yet.
-6. **Privacy:** a link at the very bottom.
+5. **Tech stack:** the title is in; the content is still to come.
+6. **Blog:** planned, not built yet.
+7. **Privacy:** a link at the very bottom.
 
 ## 7. Built with
 
