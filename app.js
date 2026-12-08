@@ -207,7 +207,10 @@
 
   // sound toggle label
   const s = document.querySelector('.sound'), snd = document.getElementById('snd')
-  s.addEventListener('click', () => { const on = s.getAttribute('aria-pressed') !== 'true'; s.setAttribute('aria-pressed', on); snd.textContent = on ? '[On]' : '[Off]' })
+  // remembered, so the toggle sound stays off on every page once switched off
+  const setSnd = on => { s.setAttribute('aria-pressed', on); snd.textContent = on ? '[On]' : '[Off]' }
+  try { if (localStorage.getItem('sound') === 'off') setSnd(false) } catch (e) {}
+  s.addEventListener('click', () => { const on = s.getAttribute('aria-pressed') !== 'true'; setSnd(on); try { localStorage.setItem('sound', on ? 'on' : 'off') } catch (e) {} })
 
   // "YOU" cursor: placed straight on the pointer every move, no easing
   const you = document.getElementById('you')
