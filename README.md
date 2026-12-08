@@ -12,12 +12,13 @@ Every change pushed to `main` goes live there on its own within about a minute.
 - **Moving details:** a ruler that slides with the mouse, and a "YOU" cursor that follows the pointer.
 - **Phones:** a Menu button opens the links.
 - **About Me:** a second screen below the hero, lined up with the headline's edges. The title is there; the text is still to come.
+- **Experience:** a third screen in the same column, with its title. The text is still to come.
 - **Privacy page:** at the bottom of the homepage.
 
 ## Coming next
 
-- The About Me text.
-- The Experience, Projects, Tech stack and Blog sections (those links don't go anywhere yet).
+- The About Me and Experience text.
+- The Projects, Tech stack and Blog sections (those links don't go anywhere yet).
 
 ## Privacy and safety
 

@@ -152,12 +152,12 @@
   @keyframes scan { 0% { transform: translate(0, 0); } 25% { transform: translate(24px, 4px); } 50% { transform: translate(20px, 26px); } 75% { transform: translate(2px, 22px); } 100% { transform: translate(0, 0); } }
 
   .hero { position: relative; }
-  /* About: sits in the same column as the hero headline (its widest line sets the edges) */
-  .about { min-height: 100vh; padding: 96px 16px; scroll-margin-top: 48px; }
+  /* Sections below the hero sit in the same column as the headline (its widest line sets the edges) */
+  .sec { min-height: 100vh; padding: 96px 16px; scroll-margin-top: 48px; }
   .col { width: var(--col, 100%); max-width: 100%; margin: 0 auto; }
-  .aboutTitle { font: 500 clamp(34px, 4.1vw, 84px)/1.16 var(--serif); font-variation-settings: "opsz" 40;
+  .secTitle { font: 500 clamp(34px, 4.1vw, 84px)/1.16 var(--serif); font-variation-settings: "opsz" 40;
     letter-spacing: -0.05em; word-spacing: 0.16em; text-align: left; text-wrap: balance; }
-  .aboutTitle .me { font-size: 0.82em; }
+  .secTitle .small { font-size: 0.82em; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
   .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -303,9 +303,15 @@
 
 </section>
 
-<section class="about" id="about" aria-labelledby="about-title">
+<section class="sec" id="about" aria-labelledby="about-title">
   <div class="col">
-    <h2 class="aboutTitle" id="about-title">About <span class="me">Me</span></h2>
+    <h2 class="secTitle" id="about-title">About <span class="small">Me</span></h2>
+  </div>
+</section>
+
+<section class="sec" id="experience" aria-labelledby="experience-title">
+  <div class="col">
+    <h2 class="secTitle" id="experience-title">Experience</h2>
   </div>
 </section>
 
