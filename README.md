@@ -33,7 +33,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 | Set the headline in Literata 500. | The reference uses a private font I can't use. I measured line widths and picked the free font whose words came out the same width. | My own call |
 | Widened the space between words to match the reference. | Eva's headline felt squeezed, like text in a tight room. Measuring showed her word gaps were half the reference's (9px vs 19px). Now both are 19px. | My own measurement |
 | Showed live Dublin time where the reference shows its own local time. | Eva lives and works in Dublin. | Pattern borrowed, location is Eva's |
-| Added a map pin with "Dublin, Ireland" next to the clock. | _[Why: to fill in]_ | My own call |
+| Added a map pin with "Dublin, Ireland" next to the clock. | Eva works in Dublin, Ireland, so the page says where she is. | My own call |
 | Skill tags are Go-to-market, Prototyping and User Research. | These are Eva's skills. | Tag style borrowed, content is Eva's |
 | Removed the reference's award line under the tags, but kept its empty space. | The award belongs to the reference's owner. Keeping the space stops everything else from moving. | My own call |
 | Made the "YOU" cursor sit exactly on the pointer, with no lag. | My first version eased behind the mouse and felt slow. The reference tracks the pointer instantly. | Borrowed from the reference |
