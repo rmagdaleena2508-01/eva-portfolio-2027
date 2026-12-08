@@ -21,7 +21,19 @@
   body { background: #fff; color: var(--ink); font: 400 18px/1.6 "Inter", system-ui, sans-serif; }
   main { max-width: 1080px; min-height: 100vh; overflow-x: clip; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; }
   .back { align-self: flex-start; }
-  h1 { flex: 1; display: grid; place-items: center; padding-bottom: 72px; }
+  .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding-bottom: 72px; }
+
+  /* ways to reach Eva: each a small tilted paper square in the site's colours, label underneath */
+  .reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; list-style: none; padding: 0; }
+  .reach a { display: grid; justify-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 13px/1 "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; }
+  .reach .ic { display: grid; place-items: center; width: 56px; height: 56px; background: var(--c); color: var(--fg, var(--ink)); rotate: var(--r, 0deg);
+    filter: drop-shadow(0 1px 0 rgb(0 0 0 / .12)) drop-shadow(0 6px 8px rgb(0 0 0 / .1)); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1), rotate .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .reach svg { width: 26px; height: 26px; }
+  @media (hover: hover) { .reach a:hover .ic { scale: 1.08; rotate: 0deg; } .reach a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; } }
+  .reach a:active .ic { scale: .96; }
+  .reach a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  .addr { margin-top: -24px; text-align: center; font: 400 15px/1.5 "DM Mono", monospace; letter-spacing: -0.02em; color: #5f6060; text-transform: none; }
+  .reach + .addr a { color: var(--ink); text-underline-offset: 3px; }
   .back { font: 500 14px "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; color: inherit; text-decoration: none; }
   .back:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -74,6 +86,7 @@
 <body>
 <main>
   <a class="back" href="/">← Home</a>
+  <div class="stage">
   <h1><span class="sr">Contact</span>
     <span class="cutout" aria-hidden="true">
       <button class="tile t1" tabindex="-1"><span>C</span></button>
@@ -85,6 +98,16 @@
       <button class="tile t7" tabindex="-1"><span>T</span></button>
     </span>
   </h1>
+  <ul class="reach">
+    <li><a href="https://www.linkedin.com/in/evangelinarajendran/" rel="noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)">
+      <span class="ic" style="--c: #36c5f0; --r: -4deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="5.8" r="2.1"/><rect x="4" y="9" width="4" height="11" rx=".6"/><path d="M10 9h3.8v1.6c.6-1.1 2-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20h-4v-5.6c0-1.3-.2-2.4-1.6-2.4s-1.4 1.1-1.4 2.4V20h-4z"/></svg></span>
+      <span>LinkedIn</span></a></li>
+    <li><a href="#" data-mail aria-label="Email">
+      <span class="ic" style="--c: #ecb22e; --r: 3deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.8 6.2 12 12.8l8.2-6.6"/></svg></span>
+      <span>Email</span></a></li>
+  </ul>
+  <p class="addr">or write to me directly: <a href="#" data-mail><span data-mail-text>email</span></a></p>
+  </div>
 </main>
 <script src="/contact.js" defer></script>
 </body>
