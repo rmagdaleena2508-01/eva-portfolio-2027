@@ -42,7 +42,7 @@
   document.fonts.ready.then(() => { pin(); setCol(); go() })
   setTimeout(go, 3500)
 
-  // About Me: draw the hand-drawn square around each logo the moment it scrolls into view
+  // Experience: draw the hand-drawn square around each logo the moment it scrolls into view
   const marks = document.querySelectorAll('.jobMark')
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
