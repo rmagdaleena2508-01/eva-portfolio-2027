@@ -235,6 +235,9 @@
   /* About Me intro: the line on the left, a painting of the Cliffs of Moher on the right, with a location tag in its top-right corner */
   .aboutTop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 48px; margin-top: 40px; }
   .aboutTop .aboutLead { margin-top: 0; }
+  .aboutTop .aboutLead { max-width: 34ch; font-size: clamp(22px, 1.9vw, 30px); }
+  .placeLink { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; transition: text-decoration-color .2s ease; }
+  @media (hover: hover) { .placeLink:hover { text-decoration-color: var(--pink); } }
   .scene { position: relative; margin: 0; overflow: hidden; border-radius: 4px; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px; }
   .scene img { display: block; width: 100%; height: auto; }
   .scene figcaption { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: flex-start; gap: 6px; max-width: min(44%, 220px);
@@ -447,7 +450,7 @@
   <div class="col">
     <h2 class="secTitle" id="about-title">About <span class="small">Me</span></h2>
     <div class="aboutTop">
-      <p class="aboutLead">I&rsquo;m from India and I live in Dublin. Three cities made me who I am at work.</p>
+      <p class="aboutLead">I am from <a class="placeLink" href="https://www.google.com/search?q=Chennai+India" target="_blank" rel="noopener" aria-label="Chennai (opens a Google search in a new tab)">Chennai</a>, India, and now I live in Dublin. Chennai, Cork, and Dublin, these three cities made me who I am at work, and each place taught me a different lesson and gave a new perspective.</p>
       <figure class="scene">
         <img src="/images/cliffs-of-moher.webp" width="1448" height="620" alt="A painting of a lighthouse on green cliffs above a blue sea, with mountains on the horizon." loading="lazy" decoding="async">
         <figcaption><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>Cliffs of Moher, on the western coast of Ireland</figcaption>
