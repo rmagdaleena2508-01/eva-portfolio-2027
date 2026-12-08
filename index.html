@@ -152,6 +152,13 @@
   @keyframes scan { 0% { transform: translate(0, 0); } 25% { transform: translate(24px, 4px); } 50% { transform: translate(20px, 26px); } 75% { transform: translate(2px, 22px); } 100% { transform: translate(0, 0); } }
 
   .hero { position: relative; }
+  /* About: sits in the same column as the hero headline (its widest line sets the edges) */
+  .about { min-height: 100vh; padding: 96px 16px; scroll-margin-top: 48px; }
+  .col { width: var(--col, 100%); max-width: 100%; margin: 0 auto; }
+  .aboutTitle { font: 500 clamp(34px, 4.1vw, 84px)/1.16 var(--serif); font-variation-settings: "opsz" 40;
+    letter-spacing: -0.05em; word-spacing: 0.16em; text-align: left; text-wrap: balance; }
+  .aboutTitle .me { font-size: calc(1em - 2px); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
   .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -294,6 +301,12 @@
     </div>
   </div>
 
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="col">
+    <h2 class="aboutTitle" id="about-title">About <span class="me">Me</span></h2>
+  </div>
 </section>
 
 <div class="you" id="you" aria-hidden="true"><i></i><b>You</b></div>

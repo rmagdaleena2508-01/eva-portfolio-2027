@@ -30,7 +30,14 @@
     const extra = Math.max(0, tops.size - 2)
     body.style.setProperty('--spare', Math.max(0, 110 - extra * lh) + 'px')
   }
-  document.fonts.ready.then(pin); addEventListener('resize', pin)
+  // the headline's outer box: left edge of its widest line to right edge. Later sections use the same column.
+  const setCol = () => {
+    const boxes = [...line.querySelectorAll('.inner')].map(m => m.getBoundingClientRect())
+    const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right))
+    document.documentElement.style.setProperty('--col', Math.round(right - left) + 'px')
+  }
+  document.fonts.ready.then(() => { pin(); setCol() })
+  addEventListener('resize', () => { pin(); setCol() })
 
   // headline rise-in
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.line').classList.add('ready')))
