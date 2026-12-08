@@ -75,6 +75,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 - **Teddlo photo peek.** Hovering over "Teddlo" (or tapping it on a phone) shows the Furthr Foundry 2024 photo with a handwritten label. It stays on screen on any size, and never makes the page wider on phones.
 - **About Me, Experience, Projects and Tech stack sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. Visitors need to know who Eva is before her jobs make sense, so About Me comes first and Experience follows. _[Why Projects comes after Experience: to fill in]_ Experience has five entries so far: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo and IBM. Projects has two of her own-time projects: RevenueOS and Agentic Marketing Studio. Tech stack has only its title so far.
 - **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
+- **Blog page.** A separate page, styled like the Privacy page, with a link back home. The homepage doesn't scroll on into it. Only the title is in so far.
 - **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
 - **Project screenshots.** I designed both product screens as still mockups with two Claude Code subagents, following the Stageshow skill: real words only where the story is, gray placeholder bars everywhere else, one accent colour each. The numbers, fixes, owners and capability names come from her current site; the job statuses and the Approve and Send back buttons are product wording added to make the screen read as real.
@@ -86,7 +87,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 3. **Experience:** once visitors know her reasons and goals, her jobs are easier to match up. They can see she took this role or joined that startup because of the ambition they just read about. It runs in the order of her journey: Amdocs, Grabspace, Founders Talent Accelerator, Teddlo, then IBM.
 4. **Projects:** _[why it comes fourth: to fill in]_ Her own-time projects, separate from IBM: RevenueOS and Agentic Marketing Studio.
 5. **Tech stack:** the title is in; the content is still to come.
-6. **Blog:** planned, not built yet.
+6. **Blog:** its own page (blog.html), like the Privacy page, not a section at the end of the homepage. The More menu links to it. The title is in; the posts are still to come.
 7. **Privacy:** a link at the very bottom.
 
 ## 7. Built with
