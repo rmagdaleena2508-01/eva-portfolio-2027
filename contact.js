@@ -34,3 +34,20 @@ copyBtn?.addEventListener('click', async () => {
   clearTimeout(hide)
   hide = setTimeout(() => { copyBtn.classList.remove('copied'); note.textContent = '' }, 1600)
 })
+
+// The star's eyes look at the cursor (or the last tap). Each pupil slides up to a few units inside its white eye.
+const star = document.querySelector('.star')
+if (star && !calm) {
+  const eyes = [...star.querySelectorAll('.eye')].map(g => ({ cx: +g.dataset.cx, cy: +g.dataset.cy, pupil: g.querySelector('.pupil') }))
+  let px = null, py = null, queued = false
+  const look = () => {
+    queued = false
+    const r = star.getBoundingClientRect(), k = r.width / 200 // screen px per star unit (ignores the small tilt)
+    for (const e of eyes) {
+      const dx = px - (r.left + e.cx * k), dy = py - (r.top + e.cy * k), d = Math.hypot(dx, dy) || 1
+      const reach = Math.min(1, d / 120) // close to the eye, look less far
+      e.pupil.setAttribute('transform', `translate(${(dx / d * 6 * reach).toFixed(2)} ${(dy / d * 11 * reach).toFixed(2)})`)
+    }
+  }
+  addEventListener('pointermove', ev => { px = ev.clientX; py = ev.clientY; if (!queued) { queued = true; requestAnimationFrame(look) } }, { passive: true })
+}
