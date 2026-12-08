@@ -231,6 +231,12 @@
   .peekCard img { display: block; width: 100%; height: auto; }
   .peekNote { position: absolute; left: 22px; top: 16px; font: 400 30px/1 var(--hand); letter-spacing: -0.02em; color: #fff; white-space: nowrap;
     text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 14px rgba(0,0,0,.35); }
+  .aboutLead { margin-top: 40px; max-width: 30ch; font: 400 clamp(24px, 2.2vw, 34px)/1.3 var(--serif); letter-spacing: -0.03em; text-wrap: balance; }
+  .chapter { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 48px; }
+  .chapter .place { padding-top: 6px; font: 500 14px/1.4 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
+  .chapter p.story { max-width: 62ch; font: 400 19px/1.6 "Inter", sans-serif; letter-spacing: -0.01em; text-wrap: pretty; }
+  .chapter p.story + p.story { margin-top: 18px; }
+  .chapter p.story cite { font-style: italic; }
   .jobText p.story { margin-top: 18px; max-width: 62ch; font: 400 19px/1.6 "Inter", sans-serif; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (max-width: 809.98px) {
     .job { grid-template-columns: 76px minmax(0, 1fr); gap: 20px; margin-top: 40px; }
@@ -244,6 +250,9 @@
     .roles i { display: block; }
     .roles b { display: none; }
     .jobText p.story { font-size: 17px; }
+    .chapter { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 36px; }
+    .chapter .place { padding-top: 0; font-size: 12px; }
+    .chapter p.story { font-size: 17px; }
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
@@ -395,6 +404,32 @@
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="col">
     <h2 class="secTitle" id="about-title">About <span class="small">Me</span></h2>
+    <p class="aboutLead">I&rsquo;m from India and I live in Dublin. Three cities made me who I am at work.</p>
+    <div class="chapter">
+      <p class="place">Chennai</p>
+      <div>
+        <p class="story">I studied computer science in Chennai. I joined the IEEE Computer Society as a volunteer. Later I became its chair, and then a global ambassador. I got to work with more than 2,500 students.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <p class="place">Cork</p>
+      <div>
+        <p class="story">I moved to Ireland for my master&rsquo;s at University College Cork. That is where I tested my first business ideas. I talked to people first, before building anything.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <p class="place">Dublin</p>
+      <div>
+        <p class="story">Dublin is home now. Here I went from software engineer to founder to product manager at IBM.</p>
+        <p class="story">I also hosted The Lifetech Show. In 16 episodes, founders in Ireland and the US told me how they built their companies.</p>
+      </div>
+    </div>
+    <div class="chapter">
+      <p class="place">Right now</p>
+      <div>
+        <p class="story">I&rsquo;m reading <cite>The Hard Thing About Hard Things</cite> by Ben Horowitz. One question I keep coming back to: when AI agents do the work, who makes the money?</p>
+      </div>
+    </div>
   </div>
 </section>
 
