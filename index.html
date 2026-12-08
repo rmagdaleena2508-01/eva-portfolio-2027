@@ -250,6 +250,12 @@
   .proj h3 { margin-top: 12px; font: 600 28px/1.2 "Inter", sans-serif; letter-spacing: -0.03em; }
   .proj p.what { margin-top: 10px; font: 400 19px/1.55 "Inter", sans-serif; letter-spacing: -0.01em; text-wrap: pretty; }
   .proj p.how { margin-top: 8px; font: 400 17px/1.55 "Inter", sans-serif; letter-spacing: -0.01em; color: #5f6061; text-wrap: pretty; }
+  /* Tech stack: same rows as About Me (grey label left, items right), items as plain chips with a dot in the site's colours */
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+  .stack li { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #e3e3e3; border-radius: 999px;
+    font: 400 19px/1.2 "Inter", sans-serif; letter-spacing: -0.01em; }
+  .chapter:has(.stack) .place { padding-top: 12px; }
+  .stack li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, #111212); }
   .jobText p.story { margin-top: 18px; max-width: 62ch; font: 400 19px/1.6 "Inter", sans-serif; letter-spacing: -0.01em; text-wrap: pretty; }
   @media (max-width: 809.98px) {
     .job { grid-template-columns: 76px minmax(0, 1fr); gap: 20px; margin-top: 40px; }
@@ -271,6 +277,7 @@
     .chapter { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 36px; }
     .chapter .place { padding-top: 0; font-size: 12px; }
     .chapter p.story { font-size: 17px; }
+    .stack li { padding: 8px 13px; font-size: 16px; }
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
@@ -619,6 +626,18 @@
 <section class="sec" id="tech-stack" aria-labelledby="tech-stack-title">
   <div class="col">
     <h2 class="secTitle" id="tech-stack-title">Tech stack</h2>
+    <div class="chapter">
+      <p class="place">I build with</p>
+      <ul class="stack" style="--dot: var(--green)"><li>Claude Code</li><li>Codex</li><li>Figma</li></ul>
+    </div>
+    <div class="chapter">
+      <p class="place">At IBM</p>
+      <ul class="stack" style="--dot: var(--blue)"><li>Watsonx</li></ul>
+    </div>
+    <div class="chapter">
+      <p class="place">Where I started</p>
+      <ul class="stack" style="--dot: var(--yellow)"><li>Python</li><li>Shell scripting</li></ul>
+    </div>
   </div>
 </section>
 
