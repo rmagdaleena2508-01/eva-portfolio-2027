@@ -25,15 +25,21 @@
 
   /* ways to reach Eva: each a small tilted paper square in the site's colours, label underneath */
   .reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; list-style: none; padding: 0; }
-  .reach a { display: grid; justify-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 13px/1 "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; }
+  .reach a, .reach button { position: relative; padding: 0; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 13px/1 "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; }
   .reach .ic { display: grid; place-items: center; width: 56px; height: 56px; background: var(--c); color: var(--fg, var(--ink)); rotate: var(--r, 0deg);
     filter: drop-shadow(0 1px 0 rgb(0 0 0 / .12)) drop-shadow(0 6px 8px rgb(0 0 0 / .1)); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1), rotate .35s cubic-bezier(.3, 1.6, .5, 1); }
   .reach svg { width: 26px; height: 26px; }
-  @media (hover: hover) { .reach a:hover .ic { scale: 1.08; rotate: 0deg; } .reach a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; } }
-  .reach a:active .ic { scale: .96; }
-  .reach a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  @media (hover: hover) { :is(.reach a, .reach button):hover .ic { scale: 1.08; rotate: 0deg; } .reach a:hover > span:last-child, .reach button:hover > span:nth-child(2) { text-decoration: underline; text-underline-offset: 3px; } }
+  :is(.reach a, .reach button):active .ic { scale: .96; }
+  /* "Email copied": a small bubble that pops up out of the envelope, then fades away */
+  .pop { position: absolute; left: 50%; bottom: calc(100% - 4px); translate: -50% 0; padding: 7px 11px; border-radius: 999px; background: var(--ink); color: var(--paper);
+    font: 500 12px/1 "DM Mono", monospace; letter-spacing: -0.02em; text-transform: none; white-space: nowrap; pointer-events: none;
+    opacity: 0; scale: .6; transform-origin: 50% 100%; transition: opacity .15s ease-out, scale .15s ease-out, translate .15s ease-out; }
+  .pop::after { content: ""; position: absolute; left: 50%; top: 100%; translate: -50% -1px; border: 5px solid transparent; border-top-color: var(--ink); }
+  .copyMail.copied .pop { opacity: 1; scale: 1; translate: -50% -10px; transition: opacity .2s ease-out, scale .35s cubic-bezier(.3, 1.6, .5, 1), translate .35s cubic-bezier(.3, 1.6, .5, 1); }
+  :is(.reach a, .reach button):focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
   .addr { margin-top: -24px; text-align: center; font: 400 15px/1.5 "DM Mono", monospace; letter-spacing: -0.02em; color: #5f6060; text-transform: none; }
-  .reach + .addr a { color: var(--ink); text-underline-offset: 3px; }
+  .addr a { color: var(--ink); text-underline-offset: 3px; }
   .back { font: 500 14px "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; color: inherit; text-decoration: none; }
   .back:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -102,10 +108,11 @@
     <li><a href="https://www.linkedin.com/in/evangelinarajendran/" rel="noopener" target="_blank" aria-label="LinkedIn (opens in a new tab)">
       <span class="ic" style="--c: #36c5f0; --r: -4deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="5.8" r="2.1"/><rect x="4" y="9" width="4" height="11" rx=".6"/><path d="M10 9h3.8v1.6c.6-1.1 2-1.9 3.6-1.9 3 0 3.6 2 3.6 4.6V20h-4v-5.6c0-1.3-.2-2.4-1.6-2.4s-1.4 1.1-1.4 2.4V20h-4z"/></svg></span>
       <span>LinkedIn</span></a></li>
-    <li><a href="#" data-mail aria-label="Email">
+    <li><button type="button" class="copyMail" aria-label="Copy email address">
       <span class="ic" style="--c: #ecb22e; --r: 3deg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.8 6.2 12 12.8l8.2-6.6"/></svg></span>
-      <span>Email</span></a></li>
+      <span>Email</span><span class="pop" aria-hidden="true">Email copied</span></button></li>
   </ul>
+  <p class="sr" aria-live="polite" id="copyNote"></p>
   <p class="addr">or write to me directly: <a href="#" data-mail><span data-mail-text>email</span></a></p>
   </div>
 </main>

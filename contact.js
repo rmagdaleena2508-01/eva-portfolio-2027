@@ -15,3 +15,22 @@ document.querySelectorAll('.cutout .tile').forEach(tile => {
 const mail = ['connect.evangelinarajendran', 'gmail.com'].join('@')
 document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + mail })
 document.querySelectorAll('[data-mail-text]').forEach(s => { s.textContent = mail })
+
+// The Email square copies the address and a small "Email copied" bubble pops out of it.
+const copyBtn = document.querySelector('.copyMail'), note = document.getElementById('copyNote')
+let hide
+async function copyText (text) {
+  try { await navigator.clipboard.writeText(text); return true } catch {}
+  const t = document.createElement('textarea') // older browsers: copy through a hidden text box
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0'
+  document.body.append(t); t.select()
+  let ok = false
+  try { ok = document.execCommand('copy') } catch {}
+  t.remove(); return ok
+}
+copyBtn?.addEventListener('click', async () => {
+  if (!(await copyText(mail))) { location.href = 'mailto:' + mail; return }
+  copyBtn.classList.add('copied'); note.textContent = 'Email address copied'
+  clearTimeout(hide)
+  hide = setTimeout(() => { copyBtn.classList.remove('copied'); note.textContent = '' }, 1600)
+})
