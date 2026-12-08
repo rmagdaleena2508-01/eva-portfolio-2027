@@ -156,6 +156,17 @@
     rows.forEach(ul => { [...ul.children].forEach((li, i) => li.style.setProperty('--i', i)); ul.classList.add('cascade') })
     once(rows, 0.3, ul => ul.classList.add('in'))
 
+    // 6. blocks fade up as they reach the screen; side-by-side blocks (the two project cards) follow one another
+    const blocks = [...document.querySelectorAll('.eyebrow, .aboutLead, .scene, #about .chapter, .jobText, .projIntro, .proj, .chapter .place')]
+    blocks.forEach(el => {
+      el.classList.add('reveal')
+      const sib = el.matches('.proj') ? [...el.parentElement.children].indexOf(el) : 0
+      el.style.setProperty('--d', sib)
+    })
+    // a bottom margin makes each block start when it is a little way onto the screen, not at its very edge
+    const io2 = new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target) } }, { rootMargin: '0px 0px -8% 0px' })
+    blocks.forEach(el => io2.observe(el))
+
     const art = document.querySelector('.footArt')
     if (art) {
       let queued = false

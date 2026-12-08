@@ -196,6 +196,11 @@
   .secTitle { font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif);
     letter-spacing: -0.06em; word-spacing: 0.113em; text-align: left; text-wrap: balance; }
   .secTitle .small { font-size: 0.82em; }
+  .eyebrow { margin-bottom: 14px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #8a8b8c; }
+  html.smooth { scroll-behavior: auto; }
+  /* Blocks fade up into place as they reach the screen, one after another (madeforcollab.com-style) */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease-out calc(var(--d, 0) * 90ms), transform .9s var(--out) calc(var(--d, 0) * 90ms); }
+  .reveal.in { opacity: 1; transform: none; }
   /* Scroll motion (app.js adds .rise / .cascade only when motion is allowed, so nothing is hidden without JS):
      section titles rise word by word like the hero headline; tech stack tiles come in one after another. */
   .secTitle.rise .tw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .16em; margin: 0 -.04em -.16em; }
@@ -398,7 +403,7 @@
   html.dark .who span, html.dark .soundDot, html.dark .themeBtn { background: #2a292e; color: var(--ink); }
   html.dark .chip { background: #2a292e; color: #cfcac2; }
   html.dark .chip:hover { background: #34333a; }
-  html.dark :is(.roles, .chapter .place, .projIntro, .projTag, .proj p.how) { color: #a39f98; }
+  html.dark :is(.eyebrow, .roles, .chapter .place, .projIntro, .projTag, .proj p.how) { color: #a39f98; }
   html.dark .hey svg, html.dark .arrow { stroke: var(--ink); }
   html.dark .sketch { stroke: #ece7df; }
   html.dark #threadInk stop { stop-color: #ece7df; }
@@ -528,6 +533,7 @@
 
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="col">
+    <p class="eyebrow">Chennai · Cork · Dublin</p>
     <h2 class="secTitle" id="about-title">About <span class="small">Me</span></h2>
     <div class="aboutTop">
       <p class="aboutLead">I&rsquo;m from <a class="placeLink" href="https://www.google.com/search?q=Chennai+India" target="_blank" rel="noopener" aria-label="Chennai (opens a Google search in a new tab)">Chennai</a>, India and I live in Dublin. Three cities made me who I am at work.</p>
@@ -566,6 +572,7 @@
 
 <section class="sec" id="experience" aria-labelledby="experience-title">
   <div class="col">
+    <p class="eyebrow">From Amdocs to IBM</p>
     <h2 class="secTitle" id="experience-title">Experience</h2>
     <!-- shared ink for the hand-drawn lines between jobs -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="threadInk" x1="0" y1="0" x2="0" y2="1">
@@ -707,6 +714,7 @@
 
 <section class="sec" id="projects" aria-labelledby="projects-title">
   <div class="col">
+    <p class="eyebrow">Side projects</p>
     <h2 class="secTitle" id="projects-title">Projects</h2>
     <p class="projIntro">Things I build in my own time, to feed my curiosity. They are separate from my work at IBM.</p>
     <div class="projGrid">
@@ -730,6 +738,7 @@
 
 <section class="sec" id="tech-stack" aria-labelledby="tech-stack-title">
   <div class="col">
+    <p class="eyebrow">What I work with</p>
     <h2 class="secTitle" id="tech-stack-title"><svg class="spinner" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><ellipse cx="100" cy="46" rx="30" ry="46"/><ellipse cx="100" cy="46" rx="30" ry="46" transform="rotate(60 100 100)"/><ellipse cx="100" cy="46" rx="30" ry="46" transform="rotate(120 100 100)"/><ellipse cx="100" cy="46" rx="30" ry="46" transform="rotate(180 100 100)"/><ellipse cx="100" cy="46" rx="30" ry="46" transform="rotate(240 100 100)"/><ellipse cx="100" cy="46" rx="30" ry="46" transform="rotate(300 100 100)"/><circle cx="100" cy="100" r="22"/></svg>Tech stack</h2>
     <div class="chapter">
       <p class="place">Pipeline and revenue</p>
@@ -788,7 +797,8 @@
   <img class="footArt" src="/images/footer-cliffs.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async">
 </footer>
 
-<script src="/app.js?v=12" defer></script>
+<script src="/smooth.js?v=1" defer></script>
+<script src="/app.js?v=13" defer></script>
 <noscript><style>html:not(.go) * { animation-play-state: running !important; }</style></noscript>
 </body>
 </html>
