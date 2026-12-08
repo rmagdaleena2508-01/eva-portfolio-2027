@@ -6,13 +6,13 @@
 <title>Home - Eva Rajendran</title>
 <meta name="description" content="Evangelina Rajendran, a software engineer who became a GTM product manager. Based in Dublin, Ireland.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preload" href="/fonts/literata-500-opsz40.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto-serif-400-opsz40.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Local study build. Layout and sizes measured from the reference homepage.
      Icons: Phosphor (MIT). Tag icons, logo mark and flower are drawn fresh here. */
   /* Fonts are served from this site, so no visitor IP address goes to Google (GDPR). All four are SIL Open Font License. */
-  @font-face { font-family: "Literata"; src: url("/fonts/literata-500-opsz40.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Roboto Serif"; src: url("/fonts/roboto-serif-400-opsz40.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
   @font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Just Me Again Down Here"; src: url("/fonts/just-me-again-down-here.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -27,7 +27,7 @@
     --blue: #36c5f0;
     --pink: #e01e5a;
     --mono: "DM Mono", ui-monospace, monospace;
-    --serif: "Literata", Georgia, serif;
+    --serif: "Roboto Serif", Georgia, serif;
     --hand: "Just Me Again Down Here", cursive;
     --gutter: 100px;
     --spare: 110px; /* space the removed award line used, so the rest stays put */
@@ -104,7 +104,7 @@
   .hey p { font: 400 35px/42px var(--hand); letter-spacing: -0.03em; }
   .hey svg { width: 84px; height: 14px; }
 
-  .line { font-variation-settings: "opsz" 40; max-width: 100%; text-align: center; font: 400 clamp(34px, 4.1vw, 84px)/1.16 var(--serif); letter-spacing: -0.05em; word-spacing: 0.16em; text-wrap: balance; font-weight: 500; }
+  .line { max-width: 100%; text-align: center; font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif); letter-spacing: -0.06em; word-spacing: 0.113em; text-wrap: balance; }
   .mask { display: inline-block; vertical-align: top; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
   .inner { display: inline-block; transform: translateY(120%); transition: transform .8s cubic-bezier(.215,.61,.355,1); transition-delay: calc(var(--i, 0) * 80ms); }
   .ready .inner { transform: none; }
@@ -155,8 +155,8 @@
   /* Sections below the hero sit in the same column as the headline (its widest line sets the edges) */
   .sec { min-height: 100vh; padding: 96px 16px; scroll-margin-top: 48px; }
   .col { width: var(--col, 100%); max-width: 100%; margin: 0 auto; }
-  .secTitle { font: 500 clamp(34px, 4.1vw, 84px)/1.16 var(--serif); font-variation-settings: "opsz" 40;
-    letter-spacing: -0.05em; word-spacing: 0.16em; text-align: left; text-wrap: balance; }
+  .secTitle { font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif);
+    letter-spacing: -0.06em; word-spacing: 0.113em; text-align: left; text-wrap: balance; }
   .secTitle .small { font-size: 0.82em; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }

@@ -30,7 +30,7 @@ The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I s
 | Kept the reference's homepage layout: hand-written "hey folks!", one big serif sentence with a photo inside it, coloured skill tags below. | Eva loves it. Before this, she had prototyped a similar pattern with AI, and it looked like AI slop. This was the only direction that felt like it had a real human touch. | Borrowed from the reference |
 | Wrote the headline as "I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way." | It tells her whole career change in one sentence. | Sentence shape borrowed, words are Eva's |
 | Put Eva's real photo inside the headline, cropped to face and shoulders. | Cropped tight so her face still reads at the small size the headline allows. | Placement borrowed, crop is my own |
-| Set the headline in Literata 500. | The reference uses a private font I can't use. I measured line widths and picked the free font whose words came out the same width. | My own call |
+| Set the headline in Roboto Serif (weight 400, optical size 40, grade 50). Before this it was Literata 500. | I wanted the exact same font as the reference. I traced it to AC Honey Bee Serif by Will Albin-Clark, a paid font, so I couldn't use its file. I measured its letter widths, x-height, cap height and stroke weight, scored about 90 free serif fonts against those numbers, and Roboto Serif came out closest. Size, letter spacing (-0.06em) and word gaps now match the reference too. | My own call |
 | Widened the space between words to match the reference. | Eva's headline felt squeezed, like text in a tight room. Measuring showed her word gaps were half the reference's (9px vs 19px). Now both are 19px. <details><summary><b>Click to compare before and after</b></summary><br><b>Before</b><br><img src="readme-assets/word-spacing-before.webp" alt="Headline before: words packed tightly together" width="480"><br><b>After</b><br><img src="readme-assets/word-spacing-after.webp" alt="Headline after: wider gaps between words" width="480"></details> | My own measurement |
 | Showed live Dublin time where the reference shows its own local time. | Eva lives and works in Dublin. | Pattern borrowed, location is Eva's |
 | Added a map pin with "Dublin, Ireland" next to the clock. | Eva works in Dublin, Ireland, so the page says where she is. | My own call |
@@ -74,4 +74,4 @@ Plain HTML, CSS and JavaScript with no framework, hosted on Vercel. Every push t
 
 - Layout and interaction reference: [Kush Bothra's portfolio](https://www.kushbothra.com)
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT) for the map pin and the Contact phone
-- Fonts (SIL Open Font License): Literata, Inter, DM Mono, Just Me Again Down Here
+- Fonts (SIL Open Font License): Roboto Serif, Inter, DM Mono, Just Me Again Down Here
