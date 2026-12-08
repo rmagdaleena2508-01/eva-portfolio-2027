@@ -2,40 +2,68 @@
 
 **Live site: https://eva-portfolio-2027.vercel.app**
 
-Every change pushed to `main` goes live there on its own within about a minute.
+## 1. What this is
 
-## What's on the site now
+A personal portfolio site for my client, Evangelina (Eva) Rajendran, a software engineer turned GTM product manager based in Dublin. It is for _[who it's for: to fill in]_.
 
-- **Homepage hero:** "I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way", with Eva's photo next to her name.
-- **Skill tags:** Go-to-market, Prototyping and User Research, each with its own small animated icon.
-- **Top bar:** Home, About, Experience and Projects, plus a More menu (its arrow turns down when opened) with Tech stack, Contact and Blog. Each has its own icon. Below it: the email (click to copy) and the live time in Dublin, Ireland.
-- **Moving details:** a ruler that slides with the mouse, and a "YOU" cursor that follows the pointer.
-- **Phones:** a Menu button opens the links.
-- **About Me:** a second screen below the hero, lined up with the headline's edges. The title is there; the text is still to come.
-- **Experience:** a third screen in the same column, with its title. The text is still to come.
-- **Privacy page:** at the bottom of the homepage.
+## 2. The brief
 
-## Coming next
+Eva needed a portfolio that tells her story: a software engineer who moved into go-to-market product work. _[Audience: to fill in.]_ _[The feeling she wanted visitors to have: to fill in.]_
 
-- The About Me and Experience text.
-- The Projects, Tech stack and Blog sections (those links don't go anywhere yet).
+## 3. Where the look came from
 
-## Privacy and safety
+I went through hundreds of portfolios, shortlisted the ones that fit what Eva needed, and did a vibe check with her before building. She approved the direction first.
 
-- No cookies, no tracking and no ads.
-- Fonts are served from this site, so visitors' browsers don't contact Google.
-- The email address is not written in the page code, which keeps it away from spam bots.
-- Photos are resized and have hidden data (like location) removed before upload.
-- AI crawlers are asked to stay out (`robots.txt`), and security headers are set in `vercel.json`.
+The main reference is [Kush Bothra's portfolio](https://www.kushbothra.com). I studied its homepage closely. I measured its spacing, type sizes, colours and how things move, then rebuilt it in my own code with Eva's content. I did not copy its code, its font files or its images.
 
-## Run it on your computer
+## 4. Design decisions & why
 
-It's plain HTML, CSS and JavaScript, so there's nothing to install.
+| What I did | Why | Where it came from |
+|---|---|---|
+| Kept the reference's homepage layout: hand-written "hey folks!", one big serif sentence with a photo inside it, coloured skill tags below. | _[Why this layout fits Eva: to fill in]_ | Borrowed from the reference |
+| Wrote the headline as "I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way." | It tells her whole career change in one sentence. | Sentence shape borrowed, words are Eva's |
+| Put Eva's real photo inside the headline, cropped to face and shoulders. | Cropped tight so her face still reads at the small size the headline allows. | Placement borrowed, crop is my own |
+| Set the headline in Literata 500. | The reference uses a private font I can't use. I measured line widths and picked the free font whose words came out the same width. | My own call |
+| Widened the space between words to match the reference. | Eva's headline felt squeezed, like text in a tight room. Measuring showed her word gaps were half the reference's (9px vs 19px). Now both are 19px. | My own measurement |
+| Showed live Dublin time where the reference shows its own local time. | Eva lives and works in Dublin. | Pattern borrowed, location is Eva's |
+| Added a map pin with "Dublin, Ireland" next to the clock. | _[Why: to fill in]_ | My own call |
+| Skill tags are Go-to-market, Prototyping and User Research. | These are Eva's skills. | Tag style borrowed, content is Eva's |
+| Removed the reference's award line under the tags, but kept its empty space. | The award belongs to the reference's owner. Keeping the space stops everything else from moving. | My own call |
+| Made the "YOU" cursor sit exactly on the pointer, with no lag. | My first version eased behind the mouse and felt slow. The reference tracks the pointer instantly. | Borrowed from the reference |
+| The ruler under the top bar slides with the mouse at one fifth of its speed. | _[Why: to fill in]_ | Borrowed from the reference |
+| Top menu: Home, About, Experience, Projects, then a More menu with Tech stack, Contact and Blog. | _[Why this order and grouping: to fill in]_ | Menu style borrowed, sections are my own |
+| The More arrow points right and turns down when it opens. | _[Why: to fill in]_ | My own call |
+| Gave the menu links the reference's exact spacing (16px padding, 16px icons, uppercase mono labels). | So the menu feels the same as the rest of the page. | Borrowed from the reference |
+| Showed the menu links on screens 810px and wider, and a Menu button on phones. | On a narrower laptop window, the About link was hidden behind a Menu button that did nothing. | My own call |
+| About Me and Experience sit in the same column as the headline: its widest line sets the left and right edges. | So the next screens continue the same layout instead of starting a new one. | My own call |
+| "About Me" uses the headline's font, with "Me" about a fifth smaller. | _[Why "Me" is smaller: to fill in]_ | My own call |
+| Fonts load from the site itself, not Google. | So visitors' browsers don't send their IP address to Google (GDPR). | My own call |
+| The email address is not written in the page code. JavaScript puts it together in the browser. | Spam bots read raw page code to collect emails. | My own call |
+| Photos are shrunk and have their hidden data (like GPS location) removed before upload. | To protect Eva's photos from being taken at full size, and to keep where they were taken private. | My own call |
+| Asked AI crawlers to stay out and kept photos out of Google Images. | To protect Eva's photos and writing from scraping. | My own call |
 
-```bash
-python3 -m http.server 8970
-```
+## 5. What I built from scratch
 
-Then open http://localhost:8970.
+- **Skill tag icons.** The reference has icons for its own skills, and none fit Eva's. So I directed the AI to invent three animated icons in the same blocky style: rising bars with a launch arrow for Go-to-market, a shape that keeps changing for Prototyping, and a magnifier moving over a crowd of dots for User Research. I approved them before they went in.
+- **Menu icons.** The reference had no icons for Home, About, Experience, Projects, Tech stack, Contact, Blog or More. I came up with the idea for each one: a hut, a pencil, a hammer, three bricks stacked like the bottom of a wall, a flower, a ringing phone and a triangle that turns. Blog got an open book. Then I directed the AI to draw them as solid shapes that fill the icon box, the same way the reference's icons are drawn, so they sit next to the borrowed layout without looking bolted on. The phone shape comes from the Phosphor icon set.
+- **About Me and Experience sections.** I added each as its own screen, on the same white page, in the same column and headline font, so they read as part of the same page. _[Why each was needed: to fill in]_ Their text is still to come.
+- **Privacy page.** Written in plain words: no cookies, what the host logs, and Eva's GDPR rights in Ireland.
+- **Photo tool.** A small script that shrinks a photo and strips its hidden data before it goes on the site.
 
-To add a new photo: `python3 tools/prep_photo.py path/to/photo.jpg` (needs Pillow). The result goes in `images/`.
+## 6. Structure & order
+
+1. **Hero:** who Eva is, in one sentence, with her photo. _[What a visitor should feel first: to fill in]_
+2. **About Me:** _[why it comes second: to fill in]_
+3. **Experience:** _[why it comes third: to fill in]_
+4. **Projects, Tech stack, Blog:** planned, not built yet.
+5. **Privacy:** a link at the very bottom.
+
+## 7. Built with
+
+Plain HTML, CSS and JavaScript with no framework, hosted on Vercel. Every push to `main` goes live in about a minute.
+
+## 8. Credits
+
+- Layout and interaction reference: [Kush Bothra's portfolio](https://www.kushbothra.com)
+- Icons: [Phosphor Icons](https://phosphoricons.com) (MIT) for the map pin and the Contact phone
+- Fonts (SIL Open Font License): Literata, Inter, DM Mono, Just Me Again Down Here
