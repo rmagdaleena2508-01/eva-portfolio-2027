@@ -85,6 +85,32 @@
   addEventListener('resize', ask)
   ask()
 
+  // Tech stack flower: spins like a pinwheel when the cursor brushes past it. The cursor's sideways
+  // speed around the flower gives it a push; friction slows it down again. Nothing moves with reduced motion.
+  const spinner = document.querySelector('.spinner')
+  if (spinner && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let angle = 0, speed = 0, running = false, lastX = null, lastY = null, lastT = 0
+    const step = () => {
+      angle += speed; speed *= 0.965 // friction
+      spinner.style.transform = `rotate(${angle.toFixed(2)}deg)`
+      if (Math.abs(speed) > 0.02) requestAnimationFrame(step); else running = false
+    }
+    addEventListener('pointermove', e => {
+      const now = performance.now(), dt = Math.max(8, now - lastT)
+      if (lastX !== null && dt < 100) {
+        const r = spinner.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2
+        const rx = e.clientX - cx, ry = e.clientY - cy, dist = Math.hypot(rx, ry), reach = r.width * 1.6
+        if (dist < reach) {
+          const vx = (e.clientX - lastX) / dt, vy = (e.clientY - lastY) / dt   // cursor speed, px per ms
+          const torque = (rx * vy - ry * vx) / (dist || 1)                      // sideways part of that speed, around the centre
+          speed = Math.max(-40, Math.min(40, speed + torque * 6 * (1 - dist / reach)))
+          if (!running) { running = true; requestAnimationFrame(step) }
+        }
+      }
+      lastX = e.clientX; lastY = e.clientY; lastT = now
+    }, { passive: true })
+  }
+
   // "Teddlo" photo peek: keep the card on screen, flip it below when there is no room above, and let touch users tap it open
   const peeks = []
   document.querySelectorAll('.peek').forEach(btn => {
