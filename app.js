@@ -53,6 +53,38 @@
   }
   draw('.jobMark', 0.6)
   draw('.thread', 0.2) // the line is tall, so start drawing once a fifth of it is on screen
+
+  // "Teddlo" photo peek: keep the card on screen, flip it below when there is no room above, and let touch users tap it open
+  const peeks = []
+  document.querySelectorAll('.peek').forEach(btn => {
+    const card = btn.querySelector('.peekCard')
+    const place = () => {
+      const w = btn.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight, pad = 12, gap = 14
+      const below = w.top < ch + gap + 60 // no room above under the top bar
+      const x = Math.min(Math.max(w.left + w.width / 2 - cw / 2, pad), innerWidth - pad - cw)
+      const y = below ? w.bottom + gap : w.top - gap - ch
+      btn.classList.toggle('below', below)
+      btn.style.setProperty('--x', Math.round(x) + 'px')
+      btn.style.setProperty('--y', Math.round(y) + 'px')
+      btn.style.setProperty('--ox', Math.round(w.left + w.width / 2 - x) + 'px') // grow out of the word
+    }
+    peeks.push({ btn, place })
+    btn.addEventListener('pointerenter', place)
+    btn.addEventListener('focus', place)
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true'
+      document.querySelectorAll('.peek[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'))
+      if (open) { place(); btn.setAttribute('aria-expanded', 'true') }
+    })
+  })
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.peek')) document.querySelectorAll('.peek[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'))
+  })
+  // keep an open card stuck to its word while the page scrolls
+  addEventListener('scroll', () => peeks.forEach(p => { if (p.btn.matches(':hover, :focus-visible, [aria-expanded="true"]')) p.place() }), { passive: true })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.peek[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'))
+  })
   addEventListener('resize', () => { pin(); setCol() })
 
 
