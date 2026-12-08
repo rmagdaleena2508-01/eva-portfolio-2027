@@ -59,12 +59,16 @@
   .contact { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 16px 0 14px; border: 1.5px solid var(--ink); }
   .contact svg { width: 18px; height: 18px; }
   .contact:active { transform: scale(0.97); }
+  .panel { position: absolute; top: 48px; left: 0; right: 0; background: #fff; border-bottom: 1px solid #c6c6c7; display: flex; flex-direction: column; }
+  .panel[hidden] { display: none; }
+  .panel .link { width: 100%; border-top: 1px solid #ededed; }
   .menu { display: none; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border: 1.5px solid var(--ink); }
   .soundDot { display: none; width: 32px; height: 32px; border-radius: 50%; background: #eeeeee; place-items: center; margin-right: 12px; }
   .soundDot svg { width: 16px; height: 10px; }
 
   /* ---------- ruler ---------- */
   .ruler { position: relative; height: 40px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .track { position: absolute; inset: 0; transition: transform .2s cubic-bezier(.5, 1, .89, 1); will-change: transform; }
   .tick { position: absolute; top: 0; width: 1px; background: var(--rule); }
   .tick.major { height: 12px; }
   .tick.minor { height: 7px; }
@@ -141,7 +145,6 @@
   .hero { position: relative; }
   .foot { padding: 32px 0 40px; text-align: center; font: 500 14px var(--mono); letter-spacing: -0.03em; color: var(--muted); }
   .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .handle { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; width: 46px; height: 7px; border-radius: 4px; background: #808080; }
 
   /* the "you" cursor: white shapes in difference mode, so it reads black on white and flips on colour */
   .you { position: fixed; left: 0; top: 0; z-index: 9999; width: 16px; height: 16px; pointer-events: none; mix-blend-mode: difference; opacity: 0; }
@@ -151,9 +154,8 @@
     color: var(--ink); font: 500 16px/24px var(--mono); letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
 
   @media (max-width: 1199.98px) {
-    .nav, .sound, .who, .contact, .divider + .nav { display: none; }
-    .menu, .soundDot { display: flex; }
-    .soundDot { display: grid; }
+    .sound, .who { display: none; }
+    .clockRow { display: flex; justify-content: space-between; gap: 16px; }
     .logo { margin-left: 40px; }
     .header { padding-right: 40px; }
     .body { padding: 48px 40px calc(72px + var(--spare)); }
@@ -161,8 +163,12 @@
     .tile { zoom: 1; }
   }
   @media (max-width: 809.98px) {
+    .nav, .contact, .divider { display: none; }
+    .menu { display: flex; }
+    .soundDot { display: grid; }
     .logo { margin-left: 16px; } .header { padding-right: 16px; }
-    .clockRow { padding: 0 16px; grid-template-columns: 1fr auto; }
+    .clockRow { padding: 0 16px; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+    .copy { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
     .where { display: none; }
     .body { padding: 40px 16px calc(56px + var(--spare) * .6); }
     .skills { zoom: .55; }
@@ -196,7 +202,13 @@
     <div class="who" aria-hidden="true"><span>EM</span><span>PH</span></div>
     <a class="contact" href="#contact" data-mail><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.070,62.070,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="label">Contact</span></a>
     <span class="soundDot" aria-hidden="true"><svg viewBox="0 0 22 14" fill="currentColor"><rect x="0" y="10" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="8" y="2" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="16" y="2" width="2" height="2"/><rect x="20" y="10" width="2" height="2"/></svg></span>
-    <button class="menu" type="button"><span class="label" style="font-size:16px">Menu</span><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><rect y="2" width="20" height="2" fill="currentColor"/><rect y="8" width="20" height="2" fill="currentColor"/></svg></button>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="panel"><span class="label" style="font-size:16px">Menu</span><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><rect y="2" width="20" height="2" fill="currentColor"/><rect y="8" width="20" height="2" fill="currentColor"/></svg></button>
+  </div>
+  <div class="panel" id="panel" hidden>
+    <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M211.31,196.69A16,16,0,0,1,200,224H56a16,16,0,0,1-11.32-27.31,1.59,1.59,0,0,0,.13-.13L116.43,128,44.82,59.44a1.59,1.59,0,0,0-.13-.13A16,16,0,0,1,56,32H200a16,16,0,0,1,11.32,27.31,1.59,1.59,0,0,0-.13.13L139.57,128l71.61,68.56A1.59,1.59,0,0,0,211.31,196.69Z"/></svg><span class="label">Work</span></a>
+    <a class="link" href="#"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 2Q123.23 74.03 198.91 73.86Q137.59 118.21 161.13 190.14Q100 145.52 38.87 190.14Q62.41 118.21 1.09 73.86Q76.77 74.03 100 2Z"/></svg><span class="label">About</span></a>
+    <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg><span class="label">Reads</span></a>
+    <a class="link" href="#contact" data-mail><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.070,62.070,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="label">Contact</span></a>
   </div>
 </header>
 
@@ -262,7 +274,6 @@
     </div>
   </div>
 
-  <div class="handle" aria-hidden="true"></div>
 </section>
 
 <div class="you" id="you" aria-hidden="true"><i></i><b>You</b></div>

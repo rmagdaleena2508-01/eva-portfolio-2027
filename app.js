@@ -1,12 +1,20 @@
-  // ruler: tick every 50px, number every 100px
+  // ruler: tick every 50px, number every 100px. Ticks start off-screen on the left so a shift never shows a gap.
   const ruler = document.getElementById('ruler')
   let h = ''
-  for (let x = 0; x <= 2400; x += 50) {
+  for (let x = -600; x <= 3000; x += 50) {
     const major = x % 100 === 0
     h += `<span class="tick ${major ? 'major' : 'minor'}" style="left:${x}px"></span>`
-    if (major) h += `<span class="num" style="left:${x}px">${x}</span>`
+    if (major && x >= 0) h += `<span class="num" style="left:${x}px">${x}</span>`
   }
-  ruler.innerHTML = h
+  ruler.innerHTML = `<div class="track">${h}</div>`
+
+  // the ruler slides with the pointer at one fifth of its speed, like a measuring tape following you
+  const track = ruler.firstElementChild
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointermove', e => {
+      track.style.transform = `translateX(${Math.round((e.clientX - innerWidth / 2) * 0.2)}px)`
+    }, { passive: true })
+  }
 
   // Dublin live time
   const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Dublin', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
@@ -51,3 +59,12 @@
     mailText.textContent = 'copied!'; live.textContent = 'Email address copied'
     setTimeout(() => { mailText.textContent = mail; live.textContent = '' }, 1400)
   })
+
+// phone menu: opens the link panel under the header
+const menuBtn = document.querySelector('.menu'), panel = document.getElementById('panel')
+menuBtn.addEventListener('click', () => {
+  const open = menuBtn.getAttribute('aria-expanded') !== 'true'
+  menuBtn.setAttribute('aria-expanded', open)
+  panel.hidden = !open
+})
+panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.hidden = true; menuBtn.setAttribute('aria-expanded', 'false') } })
