@@ -199,7 +199,9 @@
   .jobMark .ms { width: 54px; }
   .jobMark img.wide { width: 62px; }
   .jobMark .sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: var(--tilt, -6deg); pointer-events: none; }
-  /* A wobbly, hand-drawn line from one job's square down into the next one's square. It draws itself on scroll too. */
+  /* A wobbly, hand-drawn line from each job's square down into the next one's square. It draws itself on scroll too.
+     Every job carries one; the last job hides it, so a new job added at the bottom links up on its own. */
+  .job:last-of-type .thread { display: none; }
   .thread { flex: 1 1 auto; width: 20px; min-height: 40px; margin: -22px 0 calc(-56px - 20px); overflow: visible; position: relative; z-index: 1; pointer-events: none; }
   /* The square draws itself like a pen: starts at the top-left corner and goes anti-clockwise
      (down, across the bottom, up the right, back along the top), then a lighter second pass.
@@ -382,6 +384,11 @@
 <section class="sec" id="experience" aria-labelledby="experience-title">
   <div class="col">
     <h2 class="secTitle" id="experience-title">Experience</h2>
+    <!-- shared ink for the hand-drawn lines between jobs -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="threadInk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#111212"/><stop offset=".22" stop-color="#111212" stop-opacity=".55"/><stop offset=".4" stop-color="#111212"/>
+            <stop offset=".63" stop-color="#111212" stop-opacity=".6"/><stop offset=".82" stop-color="#111212"/><stop offset="1" stop-color="#111212" stop-opacity=".75"/>
+          </linearGradient></defs></svg>
 
     <article class="job">
       <div class="jobSide">
@@ -393,10 +400,6 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <defs><linearGradient id="threadInk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#111212"/><stop offset=".22" stop-color="#111212" stop-opacity=".55"/><stop offset=".4" stop-color="#111212"/>
-            <stop offset=".63" stop-color="#111212" stop-opacity=".6"/><stop offset=".82" stop-color="#111212"/><stop offset="1" stop-color="#111212" stop-opacity=".75"/>
-          </linearGradient></defs>
           <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
@@ -421,6 +424,10 @@
             <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
           </svg>
         </div>
+        <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+            d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
+        </svg>
       </div>
       <div class="jobText">
         <h3>Grabspace</h3>
@@ -442,6 +449,10 @@
             <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
           </svg>
         </div>
+        <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+            d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
+        </svg>
       </div>
       <div class="jobText">
         <h3>Founders Talent Accelerator, Dublin</h3>
