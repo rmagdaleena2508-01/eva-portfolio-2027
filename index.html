@@ -208,6 +208,8 @@
      It waits, undrawn, until the logo scrolls into view (app.js adds .drawn). */
   .sketch .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
   html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 1; }
+  .thread .ink { stroke-dasharray: 1; }
+  html.go .thread .ink { stroke-dashoffset: 1; } /* app.js draws it with the scroll */
   .jobMark.drawn .sketch .ink { transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1); }
   .jobMark.drawn .sketch .ink.again { transition-duration: .45s; transition-delay: .8s; }
   .jobText h3 { font: 500 28px/1.2 "Inter", sans-serif; letter-spacing: -0.03em; }
@@ -288,6 +290,7 @@
   @media (prefers-reduced-motion: reduce) {
     .line .mask > .inner, .body > .hey, .skills .row > *, .clockRow, .header, .ruler { animation: none; }
     html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 0; }
+    html.go .thread .ink { stroke-dashoffset: 0 !important; }
     .tile * { animation: none !important; }
     .peekCard { transition: opacity .18s ease-out, visibility 0s linear .18s; }
   }
@@ -451,7 +454,7 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+          <path class="ink" pathLength="1" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
@@ -476,7 +479,7 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+          <path class="ink" pathLength="1" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
@@ -501,7 +504,7 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+          <path class="ink" pathLength="1" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
@@ -526,7 +529,7 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+          <path class="ink" pathLength="1" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
@@ -553,7 +556,7 @@
           </svg>
         </div>
         <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+          <path class="ink" pathLength="1" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
             d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
@@ -583,7 +586,7 @@
 
 <footer class="foot"><a href="/privacy.html">Privacy</a></footer>
 
-<script src="/app.js" defer></script>
+<script src="/app.js?v=8" defer></script>
 <noscript><style>html:not(.go) * { animation-play-state: running !important; }</style></noscript>
 </body>
 </html>
