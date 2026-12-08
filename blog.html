@@ -9,12 +9,17 @@
 <style>
   @font-face { font-family: "Roboto Serif"; src: url("/fonts/roboto-serif-400-opsz40.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+  @font-face { font-family: "Just Me Again Down Here"; src: url("/fonts/just-me-again-down-here.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "DM Mono"; src: url("/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   :root { --ink: #111212; --muted: #5f6060; }
   * { box-sizing: border-box; margin: 0; }
   html { -webkit-font-smoothing: antialiased; }
   body { background: #fff; color: var(--ink); font: 400 18px/1.6 "Inter", system-ui, sans-serif; }
-  main { max-width: 680px; min-height: 100vh; margin: 0 auto; padding: 72px 24px 96px; }
+  main { max-width: 680px; min-height: 100vh; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-direction: column; }
+  /* "Coming Soon" in the same handwriting and scribbled underline as the homepage's "hey folks!" */
+  .soon { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding-bottom: 96px; }
+  .soon p { font: 400 35px/42px "Just Me Again Down Here", cursive; letter-spacing: -0.03em; color: #111212; }
+  .soon svg { width: 84px; height: 14px; }
   .back { font: 500 14px "DM Mono", monospace; letter-spacing: -0.03em; text-transform: uppercase; }
   .back:hover { text-decoration: underline; text-underline-offset: 3px; }
   h1 { margin: 40px 0 8px; font: 400 clamp(35px, 4.18vw, 54px)/1.1 "Roboto Serif", Georgia, serif; letter-spacing: -0.06em; word-spacing: 0.113em; text-wrap: balance; }
@@ -31,6 +36,10 @@
 <main>
   <a class="back" href="/" style="text-decoration:none">← Home</a>
   <h1>Blog</h1>
+  <div class="soon">
+    <p>Coming Soon</p>
+    <svg viewBox="0 0 84 16" fill="none" stroke="#111212" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 4.5C28 3.2 55 3 79 4"/><path d="M9 9C30 8 54 7.8 75 8.6"/><path d="M12 13.2C32 12.4 52 12.2 70 12.8"/></svg>
+  </div>
 </main>
 </body>
 </html>
