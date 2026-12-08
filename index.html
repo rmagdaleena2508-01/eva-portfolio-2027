@@ -194,14 +194,20 @@
   /* Experience: one row per job. Logo on the left inside a hand-drawn, tilted square; story on the right. */
   .job { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
   .jobMark { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
-  .jobMark img { width: 60px; height: auto; display: block; }
-  .jobMark .sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: -6deg; pointer-events: none; }
+  .jobSide { align-self: stretch; display: flex; flex-direction: column; align-items: center; }
+  .jobMark img, .jobMark .ms { width: 60px; height: auto; display: block; }
+  .jobMark .ms { width: 54px; }
+  .jobMark img.wide { width: 62px; }
+  .jobMark .sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: var(--tilt, -6deg); pointer-events: none; }
+  /* A wobbly, hand-drawn line from one job's square down into the next one's square. It draws itself on scroll too. */
+  .thread { flex: 1 1 auto; width: 20px; min-height: 40px; margin: -22px 0 calc(-56px - 20px); overflow: visible; position: relative; z-index: 1; pointer-events: none; }
   /* The square draws itself like a pen: starts at the top-left corner and goes anti-clockwise
      (down, across the bottom, up the right, back along the top), then a lighter second pass.
      It waits, undrawn, until the logo scrolls into view (app.js adds .drawn). */
   .sketch .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 1; }
+  html.go .jobMark:not(.drawn) .sketch .ink, html.go .thread:not(.drawn) .ink { stroke-dashoffset: 1; }
   .jobMark.drawn .sketch .ink { transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1); }
+  .thread.drawn .ink { transition: stroke-dashoffset 1.4s cubic-bezier(.65, 0, .35, 1); }
   .jobMark.drawn .sketch .ink.again { transition-duration: .45s; transition-delay: .8s; }
   .jobText h3 { font: 500 28px/1.2 "Inter", sans-serif; letter-spacing: -0.03em; }
   .roles { margin-top: 10px; display: grid; gap: 4px; font: 500 14px/1.4 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
@@ -211,6 +217,9 @@
     .job { grid-template-columns: 76px minmax(0, 1fr); gap: 20px; margin-top: 40px; }
     .jobMark { width: 76px; height: 76px; }
     .jobMark img { width: 42px; }
+    .jobMark .ms { width: 38px; }
+    .jobMark img.wide { width: 44px; }
+    .thread { margin: -15px 0 calc(-40px - 14px); }
     .jobText h3 { font-size: 24px; }
     .roles { font-size: 12px; gap: 8px; }
     .roles i { display: block; }
@@ -251,7 +260,7 @@
   @media (hover: none) { .you { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .line .mask > .inner, .body > .hey, .skills .row > *, .clockRow, .header, .ruler { animation: none; }
-    html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 0; }
+    html.go .jobMark:not(.drawn) .sketch .ink, html.go .thread:not(.drawn) .ink { stroke-dashoffset: 0; }
     .tile * { animation: none !important; }
   }
 </style>
@@ -374,11 +383,21 @@
     <h2 class="secTitle" id="experience-title">Experience</h2>
 
     <article class="job">
-      <div class="jobMark">
-        <img src="/images/logos/amdocs.webp" alt="Amdocs logo" width="60" height="59" decoding="async" draggable="false">
-        <svg class="sketch" viewBox="0 0 112 112" fill="none" stroke="#111212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path class="ink" pathLength="1" d="M20.4 19.5C20 46 20.3 68 21.6 90.2C44 91.8 68 91.4 91.2 89.6C92.8 66 92.4 44 90.5 23.2C62 21.8 38 22.5 15.6 25.8"/>
-          <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
+      <div class="jobSide">
+        <div class="jobMark">
+          <img src="/images/logos/amdocs.webp" alt="Amdocs logo" width="60" height="59" decoding="async" draggable="false">
+          <svg class="sketch" viewBox="0 0 112 112" fill="none" stroke="#111212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="ink" pathLength="1" d="M20.4 19.5C20 46 20.3 68 21.6 90.2C44 91.8 68 91.4 91.2 89.6C92.8 66 92.4 44 90.5 23.2C62 21.8 38 22.5 15.6 25.8"/>
+            <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
+          </svg>
+        </div>
+        <svg class="thread" viewBox="0 0 20 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs><linearGradient id="threadInk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#111212"/><stop offset=".22" stop-color="#111212" stop-opacity=".55"/><stop offset=".4" stop-color="#111212"/>
+            <stop offset=".63" stop-color="#111212" stop-opacity=".6"/><stop offset=".82" stop-color="#111212"/><stop offset="1" stop-color="#111212" stop-opacity=".75"/>
+          </linearGradient></defs>
+          <path class="ink" pathLength="1" vector-effect="non-scaling-stroke" stroke="url(#threadInk)" stroke-width="1.6" stroke-linecap="round"
+            d="M10 0C7.4 8 13.2 15 11.4 25C10 33 6.6 38 8 48C9.4 57 13.6 61 12.2 71C11 79 7.2 84 8.6 92C9.2 96 10.4 98 10.1 100"/>
         </svg>
       </div>
       <div class="jobText">
@@ -390,6 +409,48 @@
         <p class="story">I joined Amdocs in Dublin as a graduate developer. Amdocs makes the software that phone companies use to run their networks.</p>
         <p class="story">My team built software for 5G, the newest kind of phone network, and moved it to the cloud. I tested it before big launches, so problems got caught early. When a client had an urgent problem, I helped fix it fast.</p>
         <p class="story">In 2022 I was promoted to Software Developer. I worked on how our products connect to each other, and I joined the talks about what to build next. That is when I started caring about why we build things, not just how.</p>
+      </div>
+    </article>
+    <article class="job">
+      <div class="jobSide">
+        <div class="jobMark">
+          <svg class="ms" viewBox="0 0 23 23" role="img" aria-label="Microsoft logo"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>
+          <svg class="sketch" style="--tilt:4deg" viewBox="0 0 112 112" fill="none" stroke="#111212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="ink" pathLength="1" d="M20.4 19.5C20 46 20.3 68 21.6 90.2C44 91.8 68 91.4 91.2 89.6C92.8 66 92.4 44 90.5 23.2C62 21.8 38 22.5 15.6 25.8"/>
+            <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="jobText">
+        <h3>Grabspace</h3>
+        <div class="roles">
+          <span>Founder<i><b> · </b>Mar 2022 – Mar 2023</i></span>
+          <span>Backed by Microsoft for Startups</span>
+        </div>
+        <p class="story">While I was still writing code at Amdocs, I started my own company on the side. Grabspace was an app to help people share space they were not using with people who needed it.</p>
+        <p class="story">Microsoft for Startups believed in the idea and gave us $100k in credits to build it.</p>
+        <p class="story">Before writing a line of code, I talked to more than 50 people who might use it, and I changed the features based on what they told me. Then I designed the first prototypes and teamed up with real estate experts to plan where it could grow.</p>
+      </div>
+    </article>
+    <article class="job">
+      <div class="jobSide">
+        <div class="jobMark">
+          <img class="wide" src="/images/logos/founders.webp" alt="Founders Talent Accelerator logo" width="70" height="18" decoding="async" draggable="false">
+          <svg class="sketch" style="--tilt:-3deg" viewBox="0 0 112 112" fill="none" stroke="#111212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="ink" pathLength="1" d="M20.4 19.5C20 46 20.3 68 21.6 90.2C44 91.8 68 91.4 91.2 89.6C92.8 66 92.4 44 90.5 23.2C62 21.8 38 22.5 15.6 25.8"/>
+            <path class="ink again" pathLength="1" d="M88.2 93.2C90.4 64 90 40 88.6 18.2M94.5 20.6C66 19.2 40 19.6 17.5 21.8" stroke-width="1.2" opacity=".6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="jobText">
+        <h3>Founders Talent Accelerator, Dublin</h3>
+        <div class="roles">
+          <span>Entrepreneur in Residence<i><b> · </b>Sep 2023 – Nov 2023</i></span>
+        </div>
+        <p class="story">After Amdocs, I went all in on building a startup. I joined Founders, Ireland's first talent accelerator for people who want to start companies.</p>
+        <p class="story">I met more than 40 founders and found a co-founder who shared my vision. Together we picked a problem and checked it was real: developers lose time to messy daily work.</p>
+        <p class="story">Our idea was Flapdocs, a tool to make that work smoother. We asked more than 50 users what they needed, shaped the idea around their answers, and built a prototype in Figma.</p>
+        <p class="story">Two startups taught me the same lesson: talk to users first, then build.</p>
       </div>
     </article>
   </div>

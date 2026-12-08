@@ -42,14 +42,17 @@
   document.fonts.ready.then(() => { pin(); setCol(); go() })
   setTimeout(go, 3500)
 
-  // Experience: draw the hand-drawn square around each logo the moment it scrolls into view
-  const marks = document.querySelectorAll('.jobMark')
-  if ('IntersectionObserver' in window) {
+  // Experience: draw the hand-drawn squares and the lines between them the moment they scroll into view
+  const draw = (sel, threshold) => {
+    const els = document.querySelectorAll(sel)
+    if (!('IntersectionObserver' in window)) return els.forEach(el => el.classList.add('drawn'))
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target) }
-    }, { threshold: 0.6 })
-    marks.forEach(m => io.observe(m))
-  } else marks.forEach(m => m.classList.add('drawn'))
+    }, { threshold })
+    els.forEach(el => io.observe(el))
+  }
+  draw('.jobMark', 0.6)
+  draw('.thread', 0.2) // the line is tall, so start drawing once a fifth of it is on screen
   addEventListener('resize', () => { pin(); setCol() })
 
 
