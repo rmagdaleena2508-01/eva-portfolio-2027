@@ -41,6 +41,15 @@
   const go = () => document.documentElement.classList.add('go')
   document.fonts.ready.then(() => { pin(); setCol(); go() })
   setTimeout(go, 3500)
+
+  // About Me: draw the hand-drawn square around each logo the moment it scrolls into view
+  const marks = document.querySelectorAll('.jobMark')
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target) }
+    }, { threshold: 0.6 })
+    marks.forEach(m => io.observe(m))
+  } else marks.forEach(m => m.classList.add('drawn'))
   addEventListener('resize', () => { pin(); setCol() })
 
 
