@@ -303,28 +303,35 @@
     .stack img { width: 22px; height: 22px; }
   }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  /* Footer: the Cliffs of Moher painting fills the band; a cream paper card on top holds the links */
-  .foot { position: relative; width: 100%; min-height: 560px; display: flex; align-items: flex-end; padding: 40px 24px; overflow-x: clip;
-    background: #7ea3d5 url("/images/footer-cliffs.webp") center 20% / cover no-repeat; }
-  .footCard { width: min(100%, 760px); display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding: 28px 32px 22px;
-    border-radius: 4px; background: rgb(253 249 240 / .93); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 18px 40px -16px rgb(0 0 0 / .35); color: var(--ink); }
-  .footMe img { display: block; width: 56px; height: 56px; border-radius: 3px; }
-  .footMe p { margin-top: 12px; font: 400 20px/1.25 var(--serif); letter-spacing: -0.03em; }
-  .footMe span { display: block; margin-top: 4px; font: 500 12px/1.4 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
-  .footCol h3 { font: 500 12px/1 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
-  .footCol ul { margin-top: 12px; list-style: none; padding: 0; display: grid; gap: 8px; }
-  .footCol a { color: var(--ink); text-decoration: none; font: 400 16px/1.3 "Inter", sans-serif; letter-spacing: -0.01em; }
-  .footCol a:hover, .footBase a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .footBase { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 16px; border-top: 1px solid rgb(0 0 0 / .1);
-    font: 500 12px/1.4 var(--mono); letter-spacing: -0.03em; color: #5f6061; }
-  .footBase a { color: inherit; }
+  /* Footer, laid out like a clean site footer: name + one line on the left, link columns, a hairline, then the small print.
+     Below the tech stack the white page turns, slowly, into a pale sky, and the Cliffs of Moher painting rises out of it at the very bottom. */
+  .foot { position: relative; width: 100%; overflow-x: clip; margin-top: 120px; padding: 200px 0 0;
+    background: linear-gradient(to bottom, #fff 0, #f3f7fc 140px, #e4edf8 420px, #d3e2f3 100%); color: var(--ink); }
+  .footInner { width: min(100% - 48px, 1200px); margin: 0 auto; }
+  .footTop { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.1fr); gap: 32px 40px; }
+  .footBrand p { font: 400 30px/1.15 var(--serif); letter-spacing: -0.04em; }
+  .footBrand span { display: block; margin-top: 14px; max-width: 30ch; font: 400 15px/1.5 "Inter", sans-serif; letter-spacing: -0.01em; color: #3c3d3e; }
+  .footCol h3 { font: 500 15px/1.2 "Inter", sans-serif; letter-spacing: -0.01em; }
+  .footCol ul { margin-top: 18px; list-style: none; padding: 0; display: grid; gap: 10px; }
+  .footCol a { color: #3c3d3e; text-decoration: none; font: 400 15px/1.3 "Inter", sans-serif; letter-spacing: -0.01em; }
+  .footCol a:hover, .footBase a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .footCta p { margin-top: 18px; font: 400 15px/1.5 "Inter", sans-serif; color: #3c3d3e; }
+  .footCol .footBtn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 14px; border-radius: 3px; background: #4f78b0; color: #fff;
+    font: 500 13px/1 var(--mono); letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; transition: background .2s ease; }
+  .footCol .footBtn:hover { background: #3d6399; color: #fff; text-decoration: none; }
+  .footBase { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 72px; padding-top: 20px; border-top: 1px solid rgb(17 18 18 / .14);
+    font: 400 14px/1.4 "Inter", sans-serif; color: #3c3d3e; }
+  .footBase nav { display: flex; gap: 18px; }
+  .footBase a { color: inherit; text-decoration: none; }
+  .footArt { display: block; width: 100%; height: clamp(260px, 38vw, 560px); margin-top: 8px; object-fit: cover; object-position: 0 10%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%); mask-image: linear-gradient(to bottom, transparent 0, #000 20%); }
   @media (max-width: 809.98px) {
-    .foot { min-height: 680px; padding: 16px; background-position: 12% 30%; }
-    .footCard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 22px 20px 18px; }
-    .footMe { grid-column: 1 / -1; }
+    .foot { margin-top: 64px; padding-top: 120px; }
+    .footInner { width: calc(100% - 32px); }
+    .footTop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+    .footBrand, .footCta { grid-column: 1 / -1; }
+    .footArt { height: 300px; object-position: 12% 14%; }
   }
-
   /* the "you" cursor: white shapes in difference mode, so it reads black on white and flips on colour */
   .you { position: fixed; left: 0; top: 0; z-index: 9999; width: 16px; height: 16px; pointer-events: none; mix-blend-mode: difference; opacity: 0; }
   .you.on { opacity: 1; }
@@ -700,26 +707,35 @@
 <div class="you" id="you" aria-hidden="true"><i></i><b>You</b></div>
 
 <footer class="foot" aria-label="Footer">
-  <div class="footCard">
-    <div class="footMe">
-      <img src="/images/eva-logo.webp" width="56" height="56" alt="" loading="lazy">
-      <p>Evangelina Rajendran</p>
-      <span>GTM Product Manager · Dublin, Ireland</span>
+  <div class="footInner">
+    <div class="footTop">
+      <div class="footBrand">
+        <p>Evangelina Rajendran</p>
+        <span>A software engineer who became a GTM Product Manager, now in Dublin, Ireland.</span>
+      </div>
+      <div class="footCol">
+        <h3>On this page</h3>
+        <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#tech-stack">Tech stack</a></li></ul>
+      </div>
+      <div class="footCol">
+        <h3>Pages</h3>
+        <ul><li><a href="/contact.html">Contact</a></li><li><a href="/blog.html">Blog</a></li></ul>
+      </div>
+      <div class="footCol">
+        <h3>Elsewhere</h3>
+        <ul><li><a href="https://www.linkedin.com/in/evangelinarajendran/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#" data-mail>Email</a></li></ul>
+      </div>
+      <div class="footCol footCta">
+        <h3>Say hello</h3>
+        <a class="footBtn" href="/contact.html">Get in touch <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
-    <div class="footCol">
-      <h3>On this page</h3>
-      <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#tech-stack">Tech stack</a></li></ul>
+    <div class="footBase">
+      <span>&copy; 2026 Evangelina Rajendran. Views are my own.</span>
+      <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><span>Painting: Cliffs of Moher, Ireland</span></nav>
     </div>
-    <div class="footCol">
-      <h3>Pages</h3>
-      <ul><li><a href="/contact.html">Contact</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
-    </div>
-    <div class="footCol">
-      <h3>Elsewhere</h3>
-      <ul><li><a href="https://www.linkedin.com/in/evangelinarajendran/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="#" data-mail>Email</a></li></ul>
-    </div>
-    <p class="footBase"><span>&copy; 2026 Evangelina Rajendran. Views are my own.</span><span>Painting: Cliffs of Moher, on the western coast of Ireland</span></p>
   </div>
+  <img class="footArt" src="/images/footer-cliffs.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async">
 </footer>
 
 <script src="/app.js?v=9" defer></script>
