@@ -68,3 +68,20 @@ menuBtn.addEventListener('click', () => {
   panel.hidden = !open
 })
 panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.hidden = true; menuBtn.setAttribute('aria-expanded', 'false') } })
+
+// "More" menu: the triangle turns down and the list opens below
+const moreBtn = document.querySelector('.moreBtn'), moreMenu = document.getElementById('moreMenu')
+const setMore = open => {
+  moreBtn.setAttribute('aria-expanded', open)
+  if (open) {
+    moreMenu.hidden = false
+    moreMenu.classList.add('enter')
+    requestAnimationFrame(() => moreMenu.classList.remove('enter'))
+  } else {
+    moreMenu.hidden = true
+  }
+}
+moreBtn.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'))
+document.addEventListener('click', e => { if (!e.target.closest('.more')) setMore(false) })
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && moreBtn.getAttribute('aria-expanded') === 'true') { setMore(false); moreBtn.focus() } })
+moreMenu.addEventListener('click', e => { if (e.target.closest('a')) setMore(false) })

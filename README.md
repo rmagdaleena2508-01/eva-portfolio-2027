@@ -8,14 +8,14 @@ Every change pushed to `main` goes live there on its own within about a minute.
 
 - **Homepage hero:** "I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way", with Eva's photo next to her name.
 - **Skill tags:** Go-to-market, Prototyping and User Research, each with its own small animated icon.
-- **Top bar:** Work, About and Reads links, a Contact button, the email (click to copy), and the live time in Dublin, Ireland.
+- **Top bar:** Home, About, Experience and Projects, plus a More menu (its arrow turns down when opened) with Tech stack, Contact and Blog. Each has its own icon. Below it: the email (click to copy) and the live time in Dublin, Ireland.
 - **Moving details:** a ruler that slides with the mouse, and a "YOU" cursor that follows the pointer.
 - **Phones:** a Menu button opens the links.
 - **Privacy page:** at the bottom of the homepage.
 
 ## Coming next
 
-- Work, About and Reads pages (the links don't go anywhere yet).
+- The About, Experience, Projects, Tech stack and Blog sections (the links don't go anywhere yet).
 
 ## Privacy and safety
 

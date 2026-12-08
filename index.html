@@ -51,6 +51,15 @@
   .link { display: flex; align-items: center; gap: 12px; padding: 16px; background: #fff; transition: background-color .2s; }
   .link svg { width: 16px; height: 16px; flex: none; }
   @media (hover: hover) { .link:hover { background: #ededed; } }
+  .more { position: relative; }
+  .moreBtn .tri { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .moreBtn[aria-expanded="true"] { background: #ededed; }
+  .moreBtn[aria-expanded="true"] .tri { transform: rotate(90deg); }
+  .moreMenu { position: absolute; top: 100%; left: 0; min-width: 200px; background: #fff; border: 1px solid #c6c6c7; border-top: 0;
+    display: flex; flex-direction: column; transform-origin: top left; transition: opacity .15s ease-out, transform .15s ease-out; }
+  .moreMenu[hidden] { display: none; }
+  .moreMenu.enter { opacity: 0; transform: translateY(-4px); }
+  .moreMenu .link + .link { border-top: 1px solid #ededed; }
   .link:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .sound { display: flex; align-items: center; gap: 12px; margin-right: 32px; }
   .sound svg { width: 22px; height: 14px; }
@@ -189,9 +198,18 @@
     </a>
     <span class="divider"></span>
     <nav class="nav" aria-label="Main">
-      <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M211.31,196.69A16,16,0,0,1,200,224H56a16,16,0,0,1-11.32-27.31,1.59,1.59,0,0,0,.13-.13L116.43,128,44.82,59.44a1.59,1.59,0,0,0-.13-.13A16,16,0,0,1,56,32H200a16,16,0,0,1,11.32,27.31,1.59,1.59,0,0,0-.13.13L139.57,128l71.61,68.56A1.59,1.59,0,0,0,211.31,196.69Z"/></svg><span class="label">Work</span></a>
-      <a class="link" href="#"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 2Q123.23 74.03 198.91 73.86Q137.59 118.21 161.13 190.14Q100 145.52 38.87 190.14Q62.41 118.21 1.09 73.86Q76.77 74.03 100 2Z"/></svg><span class="label">About</span></a>
-      <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg><span class="label">Reads</span></a>
+      <a class="link" aria-current="page" href="/"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path fill-rule="evenodd" d="M100 4 200 90H178V196H22V90H0ZM80 196V148a20 20 0 0 1 40 0V196Z"/></svg><span class="label">Home</span></a>
+      <a class="link" href="#about"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><g transform="rotate(-45 100 100)"><path d="M4 100 44 70V130Z"/><rect x="50" y="70" width="104" height="60"/><path d="M160 70H174a26 30 0 0 1 0 60H160Z"/></g></svg><span class="label">About</span></a>
+      <a class="link" href="#experience"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path d="M14 8H116L190 30V56L116 76H14Z"/><rect x="82" y="82" width="36" height="114" rx="10"/></svg><span class="label">Experience</span></a>
+      <a class="link" href="#projects"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><rect x="52" y="14" width="96" height="82" rx="8"/><rect x="0" y="104" width="96" height="82" rx="8"/><rect x="104" y="104" width="96" height="82" rx="8"/></svg><span class="label">Projects</span></a>
+      <div class="more">
+        <button class="link moreBtn" type="button" aria-expanded="false" aria-controls="moreMenu"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path class="tri" class="tri" d="M44 14Q44 4 54 9L186 92Q196 100 186 108L54 191Q44 196 44 186Z"/></svg><span class="label">More</span></button>
+        <div class="moreMenu" id="moreMenu" hidden>
+        <a class="link" href="#tech-stack"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><g id="p"><ellipse cx="100" cy="46" rx="30" ry="46"/></g><use href="#p" transform="rotate(60 100 100)"/><use href="#p" transform="rotate(120 100 100)"/><use href="#p" transform="rotate(180 100 100)"/><use href="#p" transform="rotate(240 100 100)"/><use href="#p" transform="rotate(300 100 100)"/><circle cx="100" cy="100" r="22"/></svg><span class="label">Tech stack</span></a>
+        <a class="link" href="#contact" data-mail><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.93,70.35,70.35,0,0,0-50.33-50.34A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.650,12.55,26.33,26.34A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.120-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm72.43,78.73-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.37,166.46Z"/></svg><span class="label">Contact</span></a>
+        <a class="link" href="#blog"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path d="M0 24H64a32 32 0 0 1 32 32V184a24 24 0 0 0-24-20H0Z"/><path d="M200 24H136a32 32 0 0 0-32 32V184a24 24 0 0 1 24-20H200Z"/></svg><span class="label">Blog</span></a>
+        </div>
+      </div>
     </nav>
   </div>
   <div class="right">
@@ -200,15 +218,17 @@
       <span class="label">Sound <span id="snd">[On]</span></span>
     </button>
     <div class="who" aria-hidden="true"><span>EM</span><span>PH</span></div>
-    <a class="contact" href="#contact" data-mail><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.070,62.070,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="label">Contact</span></a>
     <span class="soundDot" aria-hidden="true"><svg viewBox="0 0 22 14" fill="currentColor"><rect x="0" y="10" width="2" height="2"/><rect x="4" y="6" width="2" height="2"/><rect x="8" y="2" width="2" height="2"/><rect x="8" y="10" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="16" y="2" width="2" height="2"/><rect x="20" y="10" width="2" height="2"/></svg></span>
     <button class="menu" type="button" aria-expanded="false" aria-controls="panel"><span class="label" style="font-size:16px">Menu</span><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><rect y="2" width="20" height="2" fill="currentColor"/><rect y="8" width="20" height="2" fill="currentColor"/></svg></button>
   </div>
   <div class="panel" id="panel" hidden>
-    <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M211.31,196.69A16,16,0,0,1,200,224H56a16,16,0,0,1-11.32-27.31,1.59,1.59,0,0,0,.13-.13L116.43,128,44.82,59.44a1.59,1.59,0,0,0-.13-.13A16,16,0,0,1,56,32H200a16,16,0,0,1,11.32,27.31,1.59,1.59,0,0,0-.13.13L139.57,128l71.61,68.56A1.59,1.59,0,0,0,211.31,196.69Z"/></svg><span class="label">Work</span></a>
-    <a class="link" href="#"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 2Q123.23 74.03 198.91 73.86Q137.59 118.21 161.13 190.14Q100 145.52 38.87 190.14Q62.41 118.21 1.09 73.86Q76.77 74.03 100 2Z"/></svg><span class="label">About</span></a>
-    <a class="link" href="#"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg><span class="label">Reads</span></a>
-    <a class="link" href="#contact" data-mail><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.070,62.070,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg><span class="label">Contact</span></a>
+        <a class="link" href="/"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path fill-rule="evenodd" d="M100 4 200 90H178V196H22V90H0ZM80 196V148a20 20 0 0 1 40 0V196Z"/></svg><span class="label">Home</span></a>
+        <a class="link" href="#about"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><g transform="rotate(-45 100 100)"><path d="M4 100 44 70V130Z"/><rect x="50" y="70" width="104" height="60"/><path d="M160 70H174a26 30 0 0 1 0 60H160Z"/></g></svg><span class="label">About</span></a>
+        <a class="link" href="#experience"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path d="M14 8H116L190 30V56L116 76H14Z"/><rect x="82" y="82" width="36" height="114" rx="10"/></svg><span class="label">Experience</span></a>
+        <a class="link" href="#projects"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><rect x="52" y="14" width="96" height="82" rx="8"/><rect x="0" y="104" width="96" height="82" rx="8"/><rect x="104" y="104" width="96" height="82" rx="8"/></svg><span class="label">Projects</span></a>
+        <a class="link" href="#tech-stack"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><g id="p"><ellipse cx="100" cy="46" rx="30" ry="46"/></g><use href="#p" transform="rotate(60 100 100)"/><use href="#p" transform="rotate(120 100 100)"/><use href="#p" transform="rotate(180 100 100)"/><use href="#p" transform="rotate(240 100 100)"/><use href="#p" transform="rotate(300 100 100)"/><circle cx="100" cy="100" r="22"/></svg><span class="label">Tech stack</span></a>
+        <a class="link" href="#contact" data-mail><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M144.27,45.93a8,8,0,0,1,9.8-5.66,86.22,86.22,0,0,1,61.66,61.66,8,8,0,0,1-5.66,9.8A8.23,8.23,0,0,1,208,112a8,8,0,0,1-7.73-5.93,70.35,70.35,0,0,0-50.33-50.34A8,8,0,0,1,144.27,45.93Zm-2.33,41.8c13.79,3.68,22.650,12.55,26.33,26.34A8,8,0,0,0,176,120a8.23,8.23,0,0,0,2.07-.27,8,8,0,0,0,5.66-9.8c-5.120-19.16-18.5-32.54-37.66-37.66a8,8,0,1,0-4.13,15.46Zm72.43,78.73-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L126.87,168c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L89.54,41.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,24,88c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,214.37,166.46Z"/></svg><span class="label">Contact</span></a>
+        <a class="link" href="#blog"><svg aria-hidden="true" viewBox="0 0 200 200" fill="currentColor"><path d="M0 24H64a32 32 0 0 1 32 32V184a24 24 0 0 0-24-20H0Z"/><path d="M200 24H136a32 32 0 0 0-32 32V184a24 24 0 0 1 24-20H200Z"/></svg><span class="label">Blog</span></a>
   </div>
 </header>
 
