@@ -195,6 +195,14 @@
   .secTitle { font: 400 clamp(35px, 4.18vw, 85.5px)/1.19 var(--serif);
     letter-spacing: -0.06em; word-spacing: 0.113em; text-align: left; text-wrap: balance; }
   .secTitle .small { font-size: 0.82em; }
+  /* Scroll motion (app.js adds .rise / .cascade only when motion is allowed, so nothing is hidden without JS):
+     section titles rise word by word like the hero headline; tech stack tiles come in one after another. */
+  .secTitle.rise .tw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .16em; margin: 0 -.04em -.16em; }
+  .secTitle.rise .ti { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%;
+    transition: transform .9s var(--out) calc(var(--i, 0) * 70ms); }
+  .secTitle.rise.in .ti { transform: none; }
+  .stack.cascade li { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out calc(var(--i, 0) * 45ms), transform .6s var(--out) calc(var(--i, 0) * 45ms); }
+  .stack.cascade.in li { opacity: 1; transform: none; }
   /* Experience: one row per job. Logo on the left inside a hand-drawn, tilted square; story on the right. */
   .job { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 56px; }
   .jobMark { position: relative; width: 112px; height: 112px; display: grid; place-items: center; }
@@ -305,7 +313,7 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   /* Footer, laid out like a clean site footer: name + one line on the left, link columns, a hairline, then the small print.
      Below the tech stack the white page turns, slowly, into a pale sky, and the Cliffs of Moher painting rises out of it at the very bottom. */
-  .foot { position: relative; width: 100%; overflow-x: clip; margin-top: 120px; padding: 200px 0 0;
+  .foot { position: relative; width: 100%; overflow: clip; margin-top: 120px; padding: 200px 0 0;
     background: linear-gradient(to bottom, #fff 0, #f3f7fc 140px, #e4edf8 420px, #d3e2f3 100%); color: var(--ink); }
   .footInner { width: min(100% - 48px, 1200px); margin: 0 auto; }
   .footTop { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .8fr)) minmax(0, 1.1fr); gap: 32px 40px; }
@@ -738,7 +746,7 @@
   <img class="footArt" src="/images/footer-cliffs.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async">
 </footer>
 
-<script src="/app.js?v=9" defer></script>
+<script src="/app.js?v=10" defer></script>
 <noscript><style>html:not(.go) * { animation-play-state: running !important; }</style></noscript>
 </body>
 </html>

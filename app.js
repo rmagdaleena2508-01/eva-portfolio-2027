@@ -111,6 +111,55 @@
     }, { passive: true })
   }
 
+  // Scroll motion, all once-only and skipped with reduced motion:
+  // 1. section titles rise in word by word, with the hero headline's easing
+  // 2. each tech stack row's tiles come in one after another
+  // 5. the footer painting rises a little slower than the page, so the cliffs seem to lift out of the sky
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const once = (els, threshold, cb) => {
+      const io = new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting) { cb(e.target); io.unobserve(e.target) } }, { threshold })
+      els.forEach(el => io.observe(el))
+    }
+    const titles = [...document.querySelectorAll('.secTitle')]
+    titles.forEach(t => {
+      let i = 0
+      for (const node of [...t.childNodes]) {
+        const marker = document.createTextNode('')
+        node.before(marker)
+        const pieces = node.nodeType === 3 ? node.textContent.split(/(\s+)/) : [node]
+        const frag = document.createDocumentFragment()
+        for (const p of pieces) {
+          if (typeof p === 'string' && (!p || /^\s+$/.test(p))) { if (p) frag.append(p); continue }
+          const tw = document.createElement('span'), ti = document.createElement('span')
+          tw.className = 'tw'; ti.className = 'ti'; ti.style.setProperty('--i', i++)
+          ti.append(p); tw.append(ti); frag.append(tw)
+        }
+        if (node.nodeType === 3) node.remove()
+        marker.replaceWith(frag)
+      }
+      t.classList.add('rise')
+    })
+    once(titles, 0.4, t => t.classList.add('in'))
+
+    const rows = [...document.querySelectorAll('.stack')]
+    rows.forEach(ul => { [...ul.children].forEach((li, i) => li.style.setProperty('--i', i)); ul.classList.add('cascade') })
+    once(rows, 0.3, ul => ul.classList.add('in'))
+
+    const art = document.querySelector('.footArt')
+    if (art) {
+      let queued = false
+      const lift = () => {
+        queued = false
+        const r = art.getBoundingClientRect(), vh = innerHeight
+        if (r.top > vh || r.bottom < 0) return
+        const p = Math.min(1, Math.max(0, (vh - r.top) / r.height)) // 0 as it appears, 1 at the very bottom of the page
+        art.style.transform = `translateY(${((1 - p) * 70).toFixed(1)}px)`
+      }
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(lift) } }, { passive: true })
+      lift()
+    }
+  }
+
   // "Teddlo" photo peek: keep the card on screen, flip it below when there is no room above, and let touch users tap it open
   const peeks = []
   document.querySelectorAll('.peek').forEach(btn => {
