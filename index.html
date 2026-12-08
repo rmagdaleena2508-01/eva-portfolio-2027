@@ -99,7 +99,7 @@
   .pic { display: inline-block; vertical-align: middle; height: 1em; }
   .mask.photo { margin: 0 .06em -.68em; translate: 0 -.22em; padding: 0; }
   .mask.photo .pic { height: 1.4em; }
-  .ph { display: block; height: 1.4em; aspect-ratio: 52 / 70; background: #e4e4e4; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .ph { display: block; height: 1.4em; width: auto; aspect-ratio: 52 / 70; object-fit: cover; background: #e4e4e4; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
   .flower { display: block; height: 1em; width: .72em; }
 
   /* tags: base sizes are drawn at 1x, then zoomed per breakpoint like the reference */
@@ -228,7 +228,7 @@
 
     <p class="line" aria-label="I'm Eva, a software engineer who became a GTM Product Manager somewhere along the way.">
       <span class="mask"><span class="inner" style="--i:0">I'm Eva</span></span>
-      <span class="mask photo"><span class="inner pic" style="--i:0"><span class="ph"></span></span></span><span class="mask"><span class="inner" style="--i:0">, a</span></span>
+      <span class="mask photo"><span class="inner pic" style="--i:0"><img class="ph" src="/images/eva.webp" alt="" width="52" height="70" decoding="async" draggable="false"></span></span><span class="mask"><span class="inner" style="--i:0">, a</span></span>
       <span class="mask mark-wrap"><span class="inner mark" style="--i:0">software engineer</span></span>
       <span class="mask"><span class="inner" style="--i:0">who became a</span></span>
       <span class="mask mark-wrap"><span class="inner mark" style="--i:1">GTM Product Manager</span></span>
