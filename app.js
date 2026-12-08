@@ -42,17 +42,47 @@
   document.fonts.ready.then(() => { pin(); setCol(); go() })
   setTimeout(go, 3500)
 
-  // Experience: draw the hand-drawn squares and the lines between them the moment they scroll into view
-  const draw = (sel, threshold) => {
-    const els = document.querySelectorAll(sel)
-    if (!('IntersectionObserver' in window)) return els.forEach(el => el.classList.add('drawn'))
+  // Experience, two different motions so the page never feels the same twice:
+  // 1. The hand-drawn squares draw themselves whenever they come into view, scrolling down or up.
+  //    Once a square leaves the screen it is wiped, so it draws again next time.
+  // 2. The lines between them are drawn live by the scroll, only while scrolling down. The pen tip
+  //    sits at 75% of the screen height. Scrolling up leaves the lines as they are; a line that is
+  //    fully below the screen is wiped, so it draws again on the way down.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const marks = document.querySelectorAll('.jobMark')
+  if (calm || !('IntersectionObserver' in window)) marks.forEach(el => el.classList.add('drawn'))
+  else {
     const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target) }
-    }, { threshold })
-    els.forEach(el => io.observe(el))
+      for (const e of entries) {
+        if (e.intersectionRatio >= 0.6) e.target.classList.add('drawn')
+        else if (!e.isIntersecting) e.target.classList.remove('drawn')
+      }
+    }, { threshold: [0, 0.6] })
+    marks.forEach(el => io.observe(el))
   }
-  draw('.jobMark', 0.6)
-  draw('.thread', 0.2) // the line is tall, so start drawing once a fifth of it is on screen
+
+  const threads = [...document.querySelectorAll('.thread')].map(svg => ({ svg, ink: svg.querySelector('.ink'), mark: svg.closest('.jobSide')?.querySelector('.jobMark'), p: -1 }))
+  if (!calm && threads.length) {
+    let lastY = scrollY, queued = false
+    const paint = () => {
+      queued = false
+      const vh = innerHeight, down = scrollY >= lastY
+      lastY = scrollY
+      for (const t of threads) {
+        const r = t.svg.getBoundingClientRect()
+        if (!r.height) continue
+        let p = t.p
+        if (r.top > vh) p = 0 // fully below the screen: wipe it, ready to draw on the way down
+        else if (down && t.mark?.classList.contains('drawn')) p = Math.max(p, Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height)))
+        else if (p < 0) p = 0
+        if (p !== t.p) { t.p = p; t.ink.style.strokeDashoffset = 1 - p }
+      }
+    }
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint) } }
+    addEventListener('scroll', ask, { passive: true })
+    addEventListener('resize', ask)
+    paint()
+  }
 
   // "Teddlo" photo peek: keep the card on screen, flip it below when there is no room above, and let touch users tap it open
   const peeks = []

@@ -199,17 +199,16 @@
   .jobMark .ms { width: 54px; }
   .jobMark img.wide { width: 62px; }
   .jobMark .sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: var(--tilt, -6deg); pointer-events: none; }
-  /* A wobbly, hand-drawn line from each job's square down into the next one's square. It draws itself on scroll too.
-     Every job carries one; the last job hides it, so a new job added at the bottom links up on its own. */
+  /* A wobbly, hand-drawn line from each job's square down into the next one's square.
+     app.js draws it live with the scroll, only while scrolling down. */
   .job:last-of-type .thread { display: none; }
   .thread { flex: 1 1 auto; width: 20px; min-height: 40px; margin: -22px 0 calc(-56px - 20px); overflow: visible; position: relative; z-index: 1; pointer-events: none; }
   /* The square draws itself like a pen: starts at the top-left corner and goes anti-clockwise
      (down, across the bottom, up the right, back along the top), then a lighter second pass.
      It waits, undrawn, until the logo scrolls into view (app.js adds .drawn). */
   .sketch .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  html.go .jobMark:not(.drawn) .sketch .ink, html.go .thread:not(.drawn) .ink { stroke-dashoffset: 1; }
+  html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 1; }
   .jobMark.drawn .sketch .ink { transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1); }
-  .thread.drawn .ink { transition: stroke-dashoffset 1.4s cubic-bezier(.65, 0, .35, 1); }
   .jobMark.drawn .sketch .ink.again { transition-duration: .45s; transition-delay: .8s; }
   .jobText h3 { font: 500 28px/1.2 "Inter", sans-serif; letter-spacing: -0.03em; }
   .roles { margin-top: 10px; display: grid; gap: 4px; font: 500 14px/1.4 var(--mono); letter-spacing: -0.03em; text-transform: uppercase; color: #5f6061; }
@@ -288,7 +287,7 @@
   @media (hover: none) { .you { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .line .mask > .inner, .body > .hey, .skills .row > *, .clockRow, .header, .ruler { animation: none; }
-    html.go .jobMark:not(.drawn) .sketch .ink, html.go .thread:not(.drawn) .ink { stroke-dashoffset: 0; }
+    html.go .jobMark:not(.drawn) .sketch .ink { stroke-dashoffset: 0; }
     .tile * { animation: none !important; }
     .peekCard { transition: opacity .18s ease-out, visibility 0s linear .18s; }
   }
