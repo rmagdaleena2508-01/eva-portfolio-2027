@@ -162,7 +162,7 @@
   .tile { position: relative; width: 64px; height: 64px; overflow: hidden; zoom: .84; }
   .y { background: var(--yellow); } .g { background: var(--green); } .b { background: var(--blue); } .p { background: var(--pink); }
 
-  /* GTM: three bars climb in turn, then the arrow launches */
+  /* GTM Engineer: three bars climb in turn, then the arrow launches */
   .gtm { outline: 4.5px dashed var(--ink); outline-offset: -4.5px; }
   .gtm .bar { position: absolute; bottom: 14px; width: 9px; background: var(--ink); transform-origin: bottom; animation: grow 2.4s cubic-bezier(.22,1,.36,1) infinite; }
   .gtm .bar:nth-child(1) { left: 14px; height: 12px; }
@@ -172,7 +172,7 @@
   @keyframes grow { 0%, 8% { transform: scaleY(.15); } 40%, 85% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
   @keyframes launch { 0%, 30% { transform: translate(-6px, 6px); opacity: 0; } 50%, 80% { transform: none; opacity: 1; } 100% { transform: translate(6px, -6px); opacity: 0; } }
 
-  /* Prototyping: one white shape keeps reshaping, like an idea being tried */
+  /* Builder: one white shape keeps reshaping, like an idea being tried */
   .proto .shape { position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; background: #fff; animation: morph 3.6s cubic-bezier(.65,0,.35,1) infinite; }
   .proto .ghost { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; border: 2px dashed rgba(255,255,255,.55); }
   @keyframes morph {
@@ -182,12 +182,12 @@
     100% { border-radius: 0; transform: rotate(270deg); }
   }
 
-  /* User research: a lens drifts over a crowd and lights up who it finds */
-  .research .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-  .research .lens { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; left: 8px; top: 8px; animation: scan 4s ease-in-out infinite; }
-  .research .lens::after { content: ""; position: absolute; width: 3px; height: 11px; background: #fff; right: -6px; bottom: -9px; transform: rotate(-45deg); border-radius: 2px; }
-  .research .lens::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--pink); }
-  @keyframes scan { 0% { transform: translate(0, 0); } 25% { transform: translate(24px, 4px); } 50% { transform: translate(20px, 26px); } 75% { transform: translate(2px, 22px); } 100% { transform: translate(0, 0); } }
+  /* Operator: three switches flip on one after another, like a business being run */
+  .ops .sw { position: absolute; left: 13px; width: 38px; height: 11px; border-radius: 6px; background: #fff; }
+  .ops .sw:nth-child(1) { top: 13px; } .ops .sw:nth-child(2) { top: 27px; } .ops .sw:nth-child(3) { top: 41px; }
+  .ops .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: #111212; animation: flip 3s cubic-bezier(.65,0,.35,1) infinite; }
+  .ops .sw:nth-child(2)::after { animation-delay: .25s; } .ops .sw:nth-child(3)::after { animation-delay: .5s; }
+  @keyframes flip { 0%, 12% { transform: none; } 30%, 80% { transform: translateX(27px); } 96%, 100% { transform: none; } }
 
   .hero { position: relative; }
   /* Sections below the hero sit in the same column as the headline (its widest line sets the edges) */
@@ -509,21 +509,16 @@
 
     <div class="skills">
       <div class="row">
-        <div class="skill y"><h4>Go-to-market</h4></div>
+        <div class="skill g"><h4>Builder</h4></div>
+        <div class="tile p proto" aria-hidden="true"><span class="ghost"></span><span class="shape"></span></div>
+        <div class="skill b"><h4>Operator</h4></div>
+        <div class="tile b ops" aria-hidden="true"><span class="sw"></span><span class="sw"></span><span class="sw"></span></div>
+      </div>
+      <div class="row">
+        <div class="skill y"><h4>GTM Engineer</h4></div>
         <div class="tile y gtm" aria-hidden="true">
           <span class="bar"></span><span class="bar"></span><span class="bar"></span>
           <svg class="arrow" viewBox="0 0 18 18" fill="none" stroke="#111212" stroke-width="3" stroke-linecap="square"><path d="M4 14 14 4M6 4h8v8"/></svg>
-        </div>
-        <div class="skill g"><h4>Prototyping</h4></div>
-        <div class="tile p proto" aria-hidden="true"><span class="ghost"></span><span class="shape"></span></div>
-      </div>
-      <div class="row">
-        <div class="skill b"><h4>User Research</h4></div>
-        <div class="tile b research" aria-hidden="true">
-          <span class="dot" style="left:12px;top:14px"></span><span class="dot" style="left:30px;top:10px"></span><span class="dot" style="left:46px;top:18px"></span>
-          <span class="dot" style="left:18px;top:34px"></span><span class="dot" style="left:38px;top:32px"></span><span class="dot" style="left:10px;top:48px"></span>
-          <span class="dot" style="left:30px;top:50px"></span><span class="dot" style="left:48px;top:46px"></span>
-          <span class="lens"></span>
         </div>
       </div>
     </div>
